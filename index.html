@@ -222,7 +222,6 @@
 
         .center {
             display: block;
-            border-style: solid;
             height: 3000px;
             width: 1500px;
             margin-top: 2600px;
@@ -230,20 +229,37 @@
             margin-right: 150px;
             align-self: center;
             text-align: center;
-            background-image: url(imgs/background.jpg);
+            background-image: url(imgs/book_background.png);
+            background-size: 1760px;
             background-attachment: fixed;
             background-position: center;   
         }
 
+        .division {
+            display: flex;
+            background-color: red;
+            border-radius: 15px;
+            width: 500px;
+            height: 120px;
+            margin-top: 50px;
+            box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.5);
+            text-align: left;
+        }
+
+        .highlights {
+            font-size: 40px;
+            margin-top: 10px;
+            color: white;
+        }
+
         .product-box {
-            border-style: none;
-            border-radius: 0px;
+            border-radius: 5px;
             background-color: white;
             display: inline-block;
             align-content: center;
                 width: 350px;
                 height: 420px;
-                margin-top: 200px;
+                margin-top: 50px;
                 margin-right: 20px;
                 margin-left: 20px;
                 box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
@@ -265,10 +281,12 @@
             font-size: 70px;
             font-weight: bold;
             color: white;
-            text-align: center;
+            margin: 0;
+            margin-top: 10px;
         }
 
-        .maybe {
+        .category
+         {
             font-size: 25px;
             font-weight: none;
             text-align: center;
@@ -389,13 +407,22 @@
 
         <!--Centro da página-->
 
+
+        <!--Divisa-->
+
         <div class="center">
             <h1 class="welcome">Bem vindo!</h1> 
+
+            <div class="division">
+                <h2 class="highlights">
+                    Destaques da semana:
+                </h2>
+            </div>
 
             <!--Caixinhas dos produtos-->
             
             <div class="product-box">
-                <p class="maybe">Talvez goste...</p>
+                <p class="category">Talvez goste...</p>
                 <div class="products">
                     <a class="product-link" target="blank" href="https://www.amazon.com.br/Little-Life-Hanya-Yanagihara/dp/0804172706/?_encoding=UTF8&ref_=pd_hp_d_btf_ci_mcx_mr_ca_id_hp_d">
                         <img class="product-img" src="imgs/livros/vidapequena.jpg">
@@ -417,7 +444,7 @@
             </div>
 
             <div class="product-box">
-                <p class="maybe">Fantasia e Aventura</p>
+                <p class="category">Fantasia e Aventura</p>
                 <div class="products">
                     <a class="product-link" target="blank" href="https://www.amazon.com.br/dp/8595084769/?bestFormat=true&k=as%20duas%20torres&ref_=nb_sb_ss_w_scx-ent-bk-ww_k0_1_13_de">
                         <img class="product-img" src="imgs/livros/AsDuasTorres.jpg">
@@ -439,7 +466,7 @@
             </div>
 
             <div class="product-box">
-                <p class="maybe">História</p>
+                <p class="category">História</p>
                 <div class="products">
                     <a class="product-link" target="blank" href="https://www.amazon.com.br/Os-Gregos-trajet%C3%B3ria-cultura-ocidental-ebook/dp/B09V3BM6JC/ref=sr_1_1?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&s=books&sr=1-1">
                         <img class="product-img" src="imgs/livros/gregos.jpg">
@@ -461,7 +488,7 @@
             </div>
 
             <div class="product-box">
-                <p class="maybe">Romance</p>
+                <p class="category">Romance</p>
                 <div class="products">
                     <a class="product-link" target="blank" href="https://www.amazon.com.br/Mil-beijos-garoto-Tillie-Cole-ebook/dp/B072BMNFF1/ref=sr_1_1?s=digital-text&sr=1-1">
                         <img class="product-img" src="imgs/livros/MilBeijos.jpg">
@@ -484,7 +511,7 @@
         
 
             <div class="product-box">
-                <p class="maybe">Mistério</p>
+                <p class="category">Mistério</p>
                 <div class="products">
                     <a class="product-link" target="blank" href="https://www.amazon.com.br/As-Mem%C3%B3rias-Sherlock-Holmes-Cl%C3%A1ssicos/dp/8537812803/ref=sr_1_2?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&sr=8-2">
                         <img class="product-img" src="imgs/livros/SherlockHolmes.jpg">
