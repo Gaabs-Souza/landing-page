@@ -17,7 +17,8 @@
         body {
             margin: 0;
             padding: 0;
-            background-color: antiquewhite;
+            background-color: bisque;
+            font-family: Montserrat;
             
         }
 
@@ -218,9 +219,9 @@
             
             display: inline-block;
             border-style: solid;
-            height: 760px;
+            height: 3000px;
             width: 1500px;
-            margin-top: 355px;
+            margin-top: 2600px;
             margin-left: 170px;
             margin-right: 150px;
             align-self: center;
@@ -229,17 +230,49 @@
             background-position: center;   
         }
 
-        .intro {
-            border-style: solid;
-            border-radius: 25px;
-            display: flex;
-            width: 900px;
-            height: 800px;
-            margin-left: 290px;
-            margin-right: 400px;
-            align-self: center;
+        .main-page {
+            border-style: none;
+            border-radius: 0px;
+            background-color: white;
+            display: inline-block;
+                width: 350px;
+                height: 385px;
+                margin-top: 200px;
+                margin-right: 20px;
+                margin-left: 20px;
+                box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
         }
 
+        .welcome {
+            font-size: 70px;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+        }
+
+        .maybe {
+            font-size: 25px;
+            font-weight: none;
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            color: black;
+        }
+
+        .products {
+            
+            height: 300px;
+            width: 345px;
+            
+
+        }
+
+        .product-img {
+            object-fit:contain;
+            object-position: center;
+            height: 300px;
+            width: 350px;
+        }
     </style>
 
 </head>
@@ -288,8 +321,14 @@
         </div>
 
         <div class="center">
-            <div class="intro">
-
+            <h1 class="welcome">Bem vindo!</h1> 
+            
+            <div class="main-page">
+                <p class="maybe">Talvez voce goste...</p>
+                <div class="products">
+                    <img class="product-img" src="imgs/book.jpg">
+                </div>
+                <img>
             </div>
         </div>    
 
