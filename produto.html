@@ -144,13 +144,108 @@
 
         /* ===== Conteúdo da página de produto ===== */
 
-        .produto-conteudo {
+        .produto-page {
             padding-top: 175px;
+            padding-bottom: 0;
+            display: flex;
+            gap: 0;
+            min-height: calc(100vh - 175px);
+        }
+
+        .produto-conteudo {
+            flex: 1;
             padding-bottom: 60px;
-            padding-left: 80px;
-            padding-right: 80px;
-            max-width: 1100px;
-            margin: 0 auto;
+            padding-left: 60px;
+            padding-right: 50px;
+            max-width: 900px;
+        }
+
+        /* ===== Sidebar — livros do mesmo gênero ===== */
+
+        .produto-sidebar {
+            width: 270px;
+            flex: 0 0 270px;
+            background-color: white;
+            border-left: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 0px 20px 60px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .sidebar-titulo {
+            font-size: 15px;
+            font-weight: 700;
+            color: navy;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin: 0 0 6px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid navy;
+        }
+
+        .similar-card {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            text-decoration: none;
+            padding: 10px 8px;
+            border-radius: 10px;
+            transition: background-color 0.15s, transform 0.15s;
+            cursor: pointer;
+        }
+
+        .similar-card:hover {
+            background-color: #f0f0f8;
+            transform: translateX(4px);
+        }
+
+        .similar-capa {
+            flex: 0 0 auto;
+            width: 52px;
+            height: 72px;
+            border-radius: 6px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 1px 2px 6px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 9px;
+            font-weight: bold;
+            text-align: center;
+            padding: 4px;
+            box-sizing: border-box;
+        }
+
+        .similar-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .similar-nome {
+            font-size: 12px;
+            font-weight: 700;
+            color: #222;
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        .similar-autor {
+            font-size: 11px;
+            font-style: italic;
+            color: #888;
+            margin: 0;
+        }
+
+        .similar-preco {
+            font-size: 13px;
+            font-weight: 700;
+            color: navy;
+            margin: 0;
         }
 
         .voltar-link {
@@ -296,6 +391,7 @@
             text-align: center;
             padding-top: 80px;
             color: #444;
+            flex: 1;
         }
 
         .nao-encontrado h2 {
@@ -327,9 +423,15 @@
             href="https://www.youtube.com/watch?v=TFdO7oqkMzI&list=RDTFdO7oqkMzI&start_radio=1&t=59s">Formulário</a>
     </div>
 
-    <main class="produto-conteudo" id="produto-conteudo">
-        <!-- Preenchido pelo JavaScript abaixo -->
-    </main>
+    <div class="produto-page">
+        <main class="produto-conteudo" id="produto-conteudo">
+            <!-- Preenchido pelo JavaScript abaixo -->
+        </main>
+
+        <aside class="produto-sidebar" id="produto-sidebar">
+            <!-- Preenchido pelo JavaScript abaixo -->
+        </aside>
+    </div>
 
     <div class="footer">
         <footer class="info">2001-2026, &#169; Copyright 2026 &#124; Todos os direitos Reservados a Lorem ipsum.</footer>
@@ -366,9 +468,11 @@
             const params = new URLSearchParams(window.location.search);
             const tituloSlug = params.get("titulo");
             const container = document.getElementById("produto-conteudo");
+            const sidebar = document.getElementById("produto-sidebar");
 
             if (!tituloSlug) {
                 container.innerHTML = `<div class="nao-encontrado"><h2>Livro não encontrado</h2><p><a href="catalogo.html" style="color:navy;">Voltar ao catálogo</a></p></div>`;
+                sidebar.innerHTML = "";
                 return;
             }
 
@@ -376,6 +480,7 @@
 
             if (!resultado) {
                 container.innerHTML = `<div class="nao-encontrado"><h2>Livro não encontrado</h2><p><a href="catalogo.html" style="color:navy;">Voltar ao catálogo</a></p></div>`;
+                sidebar.innerHTML = "";
                 return;
             }
 
@@ -421,6 +526,37 @@
                         </div>
                     </div>
                 </div>
+            `;
+
+            // ===== Sidebar: livros do mesmo gênero =====
+            const similares = grupo.livros.filter(l => l.titulo !== livro.titulo);
+
+            if (similares.length === 0) {
+                sidebar.innerHTML = "";
+                return;
+            }
+
+            const cardsHTML = similares.map(s => {
+                const sCapaEstilo = s.imagem
+                    ? `background-image: url('${s.imagem}'); background-color: ${grupo.cor};`
+                    : `background-color: ${grupo.cor};`;
+                return `
+                    <a class="similar-card" href="produto.html?titulo=${gerarSlug(s.titulo)}">
+                        <div class="similar-capa" style="${sCapaEstilo}">
+                            ${s.imagem ? "" : s.titulo}
+                        </div>
+                        <div class="similar-info">
+                            <p class="similar-nome">${s.titulo}</p>
+                            ${s.autor ? `<p class="similar-autor">${s.autor}</p>` : ""}
+                            <p class="similar-preco">${formatarPreco(s.preco)}</p>
+                        </div>
+                    </a>
+                `;
+            }).join("");
+
+            sidebar.innerHTML = `
+                <p class="sidebar-titulo">Do mesmo gênero</p>
+                ${cardsHTML}
             `;
         }
 
