@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!--Fonte obtida em https://fonts.google.com/ -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+
+    <title>Livraria - Catálogo</title>
+
+    <style>
+
+        /* ===== Estilos reaproveitados do index.html (cabeçalho, sub-cabeçalho, botões) ===== */
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: antiquewhite;
+        }
+
+        a {
+            font-family: Montserrat;
+            color: white;
+        }
+
+        .header {
+            background-color: navy;
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 110px;
+            width: 100%;
+            margin-top: 0;
+            margin-left: 0;
+            justify-content: left;
+            z-index: 10;
+        }
+
+        h1 {
+            margin-top: 20px;
+            margin-bottom: 0px;
+            margin-left: 30px;
+            font-size: 40px;
+            text-shadow: 1px 1px 5px black;
+        }
+
+        h2 {
+            font-size: 14px;
+            margin-top: 0;
+            margin-left: 70px;
+            margin-bottom: 0;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        .title-text {
+            display: block;
+            position: fixed;
+            font-family: Montserrat;
+            color: white;
+        }
+
+        .search_bar {
+            margin-left: 565px;
+            margin-top: 60px;
+            margin-bottom: 50px;
+            align-self: center;
+            width: 700px;
+            height: 30px;
+            border-radius: 30px;
+            border-style: none;
+            font-size: 18px;
+            text-align: center;
+            box-shadow: 0px 0px 5px rgb(0, 0, 0, 0.9);
+        }
+
+        .sub-header {
+            background-color: midnightblue;
+            display: flex;
+            position: fixed;
+            top: 110px;
+            align-items: center;
+            margin-top:0;
+            height: 40px;
+            width: 100%;
+            box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.9);
+            z-index: 10;
+        }
+
+        .main_page_link, .catalogue_link, .form_link {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            margin-left: 20px;
+        }
+
+        .catalogue_link.active-link {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .footer {
+            display: flex;
+            padding-top: 20px;
+            width: 100%;
+            background-color: navy;
+            justify-content: center;
+            box-shadow: 0px 0px 7px rgba(0, 0, 0, 1);
+            margin-top: 60px;
+        }
+
+        .info {
+            font-family: Montserrat;
+            font-size: 16px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cart, .user {
+            background-color: navy;
+            border-style: solid;
+            height: 50px;
+            width: 50px;
+            padding-left: 0px;
+            padding-right: 0px;
+            border-radius: 30px;
+            border-width: 0px;
+            align-self: center;
+            cursor: pointer;
+            transition: box-shadow 0.15s;
+        }
+
+        .cart { margin-left: 0px; margin-right: 35px; }
+        .user { margin-left: 20px; margin-right: 35px; }
+
+        .cart:hover, .user:hover {
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .cart:active, .user:active {
+            box-shadow: 0px 0px 0px rgba(0, 0, 0, 0);
+        }
+
+        .cart-img, .user-img {
+            height: 50px;
+            width: 50px;
+        }
+
+        .create-account {
+            margin-left: 160px;
+            align-self: center;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login {
+            margin-left: 15px;
+            align-self: center;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* ===== Estilos novos, específicos da página de catálogo ===== */
+
+        .catalogo-conteudo {
+            padding-top: 175px;
+            padding-bottom: 40px;
+            padding-left: 60px;
+            padding-right: 60px;
+        }
+
+        .catalogo-titulo {
+            font-family: Montserrat;
+            font-size: 36px;
+            color: navy;
+            margin: 0 0 35px 0;
+            text-shadow: none;
+        }
+
+        .genero-secao {
+            margin-bottom: 45px;
+        }
+
+        .genero-titulo {
+            font-family: Montserrat;
+            font-size: 20px;
+            color: white;
+            background-color: navy;
+            display: inline-block;
+            padding: 6px 22px;
+            border-radius: 20px;
+            margin: 0 0 18px 0;
+            box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .genero-linha {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 18px;
+            scroll-snap-type: x proximity;
+        }
+
+        .genero-linha::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .genero-linha::-webkit-scrollbar-thumb {
+            background-color: navy;
+            border-radius: 10px;
+        }
+
+        .livro-card {
+            flex: 0 0 auto;
+            width: 170px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.3);
+            padding: 12px;
+            text-align: center;
+            scroll-snap-align: start;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .livro-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .livro-capa {
+            width: 100%;
+            height: 200px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: Montserrat;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .livro-titulo {
+            font-family: Montserrat;
+            font-size: 14px;
+            font-weight: bold;
+            color: #222;
+            margin: 0 0 4px 0;
+            min-height: 36px;
+        }
+
+        .livro-autor {
+            font-family: Montserrat;
+            font-size: 12px;
+            font-style: italic;
+            color: #666;
+            margin: 0 0 8px 0;
+        }
+
+        .livro-preco {
+            font-family: Montserrat;
+            font-size: 15px;
+            font-weight: bold;
+            color: navy;
+            margin: 0;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="header"> <!--Topo da página-->
+
+        <div class="title-text"> <!--títulos-->
+            <h1 class="title">Lorem ipsum</h1>
+            <h2 class="sub-title">A melhor livraria do Brasil!</h2>
+        </div>
+
+        <input class="search_bar" type="text" placeholder="Busca"> <!--Barra de pesquisa-->
+
+        <!--Criação de conta e login-->
+
+        <a class="create-account" href="https://www.amazon.com.br/?ref_=icp_country_from_us" target="blank"> Crie sua conta </a>
+        <a class="login" href="https://www.amazon.com.br/?ref_=icp_country_from_us" target="blank">Faça login</a>
+
+        <!--Página do usuário e carrinho-->
+
+        <button class="user"><img class="user-img" src="imgs/user.png"></button>
+        <button class="cart"><img class="cart-img" src="imgs/shopping-cart.png"></button>
+
+    </div>
+
+    <div class="sub-header">
+        <a class="main_page_link" href="index.html"> Página inicial </a>
+        <a class="catalogue_link active-link" href="catalogo.html"> Catálogo </a>
+        <a class="form_link" target="blank"
+        href="https://www.youtube.com/watch?v=TFdO7oqkMzI&list=RDTFdO7oqkMzI&start_radio=1&t=59s"> Formulário </a>
+    </div>
+
+    <main class="catalogo-conteudo">
+
+        <h1 class="catalogo-titulo">Catálogo de Livros</h1>
+
+        <!-- As linhas de gênero são geradas automaticamente pelo JavaScript abaixo,
+             a partir do array "catalogo". Para adicionar livros/gêneros novos,
+             basta editar esse array. -->
+        <div id="generos-container"></div>
+
+    </main>
+
+    <div class="footer">
+        <footer class="info">2001-2026, &#169; Copyright 2026 &#124; Todos os direitos Reservados a Lorem ipsum.</footer>
+    </div>
+
+    <!-- dados.js precisa vir antes de catalogo.js, pois catalogo.js usa o array "catalogo" -->
+    <script src="dados.js"></script>
+    <script src="catalogo.js"></script>
+
+</body>
+
+</html>
