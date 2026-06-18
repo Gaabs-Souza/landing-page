@@ -17,7 +17,8 @@
         body {
             margin: 0;
             padding: 0;
-            background-color: antiquewhite;
+            background-color: bisque;
+            font-family: Montserrat;
             
         }
 
@@ -103,6 +104,7 @@
             margin-left: 20px;
             
         }
+
 
         .catalogue_link {
             color: white;
@@ -218,9 +220,9 @@
             
             display: inline-block;
             border-style: solid;
-            height: 760px;
+            height: 3000px;
             width: 1500px;
-            margin-top: 355px;
+            margin-top: 2600px;
             margin-left: 170px;
             margin-right: 150px;
             align-self: center;
@@ -229,17 +231,54 @@
             background-position: center;   
         }
 
-        .intro {
-            border-style: solid;
-            border-radius: 25px;
-            display: flex;
-            width: 900px;
-            height: 800px;
-            margin-left: 290px;
-            margin-right: 400px;
-            align-self: center;
+        .product-box1 {
+            border-style: none;
+            border-radius: 0px;
+            background-color: white;
+            display: inline-block;
+                width: 350px;
+                height: 420px;
+                margin-top: 200px;
+                margin-right: 20px;
+                margin-left: 20px;
+                box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
         }
 
+        .welcome {
+            font-size: 70px;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+        }
+
+        .maybe {
+            font-size: 25px;
+            font-weight: none;
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            color: black;
+        }
+
+        .products {
+            
+            height: 300px;
+            width: 349px;
+
+        }
+
+        .product-img {
+            object-fit:contain;
+            object-position: center;
+            height: 300px;
+            width: 350px;
+        }
+        
+        .product-description {
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            width: 349px;
+            height: 75px;
+        }
     </style>
 
 </head>
@@ -276,7 +315,7 @@
             </a>
 
             <a class="catalogue_link" target="blank"
-            href="https://www.youtube.com/watch?v=OA1IisgWusU"> Catálogo
+            href="catalogo.html"> Catálogo
             </a>
 
             <a class="form_link" target="blank"
@@ -288,8 +327,18 @@
         </div>
 
         <div class="center">
-            <div class="intro">
+            <h1 class="welcome">Bem vindo!</h1> 
+            
+            <div class="product-box1">
+                <p class="maybe">Talvez você goste...</p>
+                <div class="products">
+                    <a class="product-link" href="https://www.amazon.com.br/Little-Life-Hanya-Yanagihara/dp/0804172706/?_encoding=UTF8&ref_=pd_hp_d_btf_ci_mcx_mr_ca_id_hp_d">
+                        <img class="product-img" src="imgs/book.jpg">
+                    </a>
+                </div>
+                <div class="product-description">
 
+                </div>
             </div>
         </div>    
 
