@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Livraria — Carrinho</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 0; background-color: antiquewhite; font-family: Montserrat; min-height: 100vh; }
+        a { font-family: Montserrat; color: white; }
+
+        .header {
+            background-color: navy; display: flex; position: fixed; top: 0; left: 0;
+            height: 110px; width: 100%; justify-content: left; z-index: 10;
+        }
+        .title-text { display: block; position: fixed; font-family: Montserrat; color: white; }
+        h1.title { margin-top: 20px; margin-bottom: 0; margin-left: 30px; font-size: 40px; text-shadow: 1px 1px 5px black; }
+        h2.sub-title { font-size: 14px; margin-top: 0; margin-left: 70px; margin-bottom: 0; text-shadow: 1px 1px 2px black; }
+        .search_bar {
+            margin-left: 565px; margin-top: 60px; margin-bottom: 50px; align-self: center;
+            width: 700px; height: 30px; border-radius: 30px; border-style: none;
+            font-size: 18px; text-align: center; box-shadow: 0 0 5px rgba(0,0,0,0.9);
+        }
+        .sub-header {
+            background-color: midnightblue; display: flex; position: fixed;
+            top: 110px; align-items: center; height: 40px; width: 100%;
+            box-shadow: 1px 1px 5px rgba(0,0,0,0.9); z-index: 10;
+        }
+        .main_page_link, .catalogue_link, .form_link {
+            color: white; text-decoration: none; font-size: 18px; margin-left: 20px;
+        }
+        .create-account { margin-left: 160px; align-self: center; text-decoration: none; font-weight: bold; }
+        .login { margin-left: 15px; align-self: center; text-decoration: none; font-weight: bold; }
+        .cart, .user {
+            background-color: navy; border-style: solid; height: 50px; width: 50px;
+            border-radius: 30px; border-width: 0; align-self: center; cursor: pointer;
+            transition: box-shadow 0.15s; position: relative;
+        }
+        .cart { margin-left: 0; margin-right: 35px; }
+        .user { margin-left: 20px; margin-right: 35px; }
+        .cart:hover, .user:hover { box-shadow: 2px 2px 10px rgba(0,0,0,0.7); }
+        .cart-img, .user-img { height: 50px; width: 50px; }
+        .footer {
+            display: flex; padding-top: 20px; width: 100%;
+            background-color: navy; justify-content: center;
+            box-shadow: 0 0 7px rgba(0,0,0,1); margin-top: 60px;
+        }
+        .info { font-size: 16px; color: white; margin-bottom: 20px; }
+
+        /* ===== Conteúdo ===== */
+        .pagina-carrinho {
+            padding-top: 175px; padding-bottom: 60px;
+            padding-left: 60px; padding-right: 60px;
+            display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;
+        }
+
+        .carrinho-titulo {
+            font-size: 32px; font-weight: 800; color: navy; margin: 0 0 28px 0;
+        }
+
+        /* --- Lista de itens --- */
+        .carrinho-lista { flex: 1; min-width: 340px; }
+
+        .item-card {
+            background-color: white; border-radius: 14px;
+            box-shadow: 1px 2px 10px rgba(0,0,0,0.12);
+            display: flex; gap: 16px; align-items: center;
+            padding: 16px 20px; margin-bottom: 16px;
+        }
+
+        .item-capa {
+            flex: 0 0 auto; width: 62px; height: 84px;
+            border-radius: 8px; background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 9px; font-weight: bold;
+            text-align: center; padding: 4px; box-sizing: border-box;
+            box-shadow: 1px 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .item-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+        .item-titulo { font-size: 15px; font-weight: 700; color: #1a1a2e; margin: 0; }
+        .item-autor { font-size: 12px; font-style: italic; color: #888; margin: 0; }
+        .item-preco-unit { font-size: 13px; color: #555; margin: 0; }
+
+        .item-controles {
+            display: flex; align-items: center; gap: 8px;
+        }
+        .btn-qtd {
+            width: 28px; height: 28px; border-radius: 50%; border: 2px solid navy;
+            background-color: white; color: navy; font-size: 16px; font-weight: bold;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: background-color 0.15s, color 0.15s; padding: 0; line-height: 1;
+        }
+        .btn-qtd:hover { background-color: navy; color: white; }
+
+        .qtd-display {
+            font-size: 15px; font-weight: 700; color: #222; min-width: 24px; text-align: center;
+        }
+
+        .item-subtotal { font-size: 15px; font-weight: 800; color: navy; margin: 0; min-width: 80px; text-align: right; }
+
+        .btn-remover {
+            background: none; border: none; color: #c0392b; font-size: 18px;
+            cursor: pointer; padding: 4px 8px; transition: opacity 0.15s;
+        }
+        .btn-remover:hover { opacity: 0.65; }
+
+        /* --- Resumo --- */
+        .carrinho-resumo {
+            background-color: white; border-radius: 16px;
+            box-shadow: 2px 4px 16px rgba(0,0,0,0.14);
+            padding: 32px 28px; width: 320px; flex: 0 0 320px;
+            display: flex; flex-direction: column; gap: 16px;
+        }
+
+        .resumo-titulo { font-size: 18px; font-weight: 800; color: navy; margin: 0; }
+
+        .resumo-linha {
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .resumo-label { font-size: 14px; color: #555; }
+        .resumo-valor { font-size: 14px; font-weight: 600; color: #222; }
+        .resumo-total-label { font-size: 16px; font-weight: 700; color: navy; }
+        .resumo-total-valor { font-size: 22px; font-weight: 800; color: navy; }
+
+        .divisor-resumo { border: none; border-top: 1px solid #eee; margin: 4px 0; }
+
+        .btn-finalizar {
+            background-color: navy; color: white; border: none; border-radius: 30px;
+            padding: 14px; font-family: Montserrat; font-size: 16px; font-weight: bold;
+            cursor: pointer; transition: background-color 0.15s, box-shadow 0.15s;
+            box-shadow: 1px 2px 8px rgba(0,0,0,0.25);
+        }
+        .btn-finalizar:hover { background-color: midnightblue; }
+        .btn-finalizar:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .btn-limpar {
+            background-color: white; color: #c0392b; border: 2px solid #c0392b;
+            border-radius: 30px; padding: 10px; font-family: Montserrat;
+            font-size: 14px; font-weight: bold; cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+        }
+        .btn-limpar:hover { background-color: #c0392b; color: white; }
+
+        .carrinho-vazio {
+            text-align: center; padding: 60px 20px; color: #aaa;
+            font-size: 18px; flex: 1;
+        }
+        .carrinho-vazio a { color: navy; font-weight: bold; }
+
+        /* Modal de compra */
+        .modal-overlay {
+            position: fixed; inset: 0; background-color: rgba(0,0,0,0.55);
+            z-index: 1000; display: flex; align-items: center; justify-content: center;
+            display: none;
+        }
+        .modal-overlay.visivel { display: flex; }
+        .modal-box {
+            background-color: white; border-radius: 16px; padding: 40px 36px;
+            max-width: 420px; width: 90%; text-align: center;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+        }
+        .modal-icone { font-size: 52px; margin-bottom: 12px; }
+        .modal-titulo { font-size: 22px; font-weight: 800; color: navy; margin: 0 0 10px 0; }
+        .modal-texto { font-size: 15px; color: #555; margin: 0 0 28px 0; }
+        .btn-modal {
+            background-color: navy; color: white; border: none; border-radius: 30px;
+            padding: 12px 36px; font-family: Montserrat; font-size: 15px; font-weight: bold;
+            cursor: pointer; transition: background-color 0.15s;
+        }
+        .btn-modal:hover { background-color: midnightblue; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title-text">
+            <h1 class="title">Lorem ipsum</h1>
+            <h2 class="sub-title">A melhor livraria do Brasil!</h2>
+        </div>
+        <input class="search_bar" type="text" placeholder="Busca">
+        <a class="create-account" href="login.html?modo=cadastro">Crie sua conta</a>
+        <a class="login" href="login.html">Faça login</a>
+        <button class="user"><img class="user-img" src="imgs/user.png"></button>
+        <button class="cart"><img class="cart-img" src="imgs/shopping-cart.png"></button>
+    </div>
+
+    <div class="sub-header">
+        <a class="main_page_link" href="index.html">Página inicial</a>
+        <a class="catalogue_link" href="catalogo.html">Catálogo</a>
+        <a class="form_link" target="blank" href="https://www.youtube.com/watch?v=TFdO7oqkMzI">Formulário</a>
+    </div>
+
+    <div class="pagina-carrinho" id="pagina-carrinho">
+        <!-- renderizado pelo JS -->
+    </div>
+
+    <!-- Modal confirmação de compra -->
+    <div class="modal-overlay" id="modal-compra">
+        <div class="modal-box">
+            <div class="modal-icone">🎉</div>
+            <h2 class="modal-titulo">Pedido realizado!</h2>
+            <p class="modal-texto" id="modal-texto">Obrigado pela compra! Seus livros estão a caminho.</p>
+            <button class="btn-modal" onclick="fecharModal()">Continuar comprando</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <footer class="info">2001-2026, &#169; Copyright 2026 &#124; Todos os direitos Reservados a Lorem ipsum.</footer>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        function renderizarCarrinho() {
+            const itens = Auth.getCarrinho();
+            const container = document.getElementById("pagina-carrinho");
+
+            if (itens.length === 0) {
+                container.innerHTML = `
+                    <div class="carrinho-vazio" style="width:100%;">
+                        <div style="font-size:56px;margin-bottom:16px;">🛒</div>
+                        <p>Seu carrinho está vazio.</p>
+                        <a href="catalogo.html">Explore nosso catálogo →</a>
+                    </div>`;
+                return;
+            }
+
+            const itensHTML = itens.map(item => {
+                const capaStyle = item.imagem
+                    ? `background-image:url('${item.imagem}');background-color:${item.cor||"navy"};`
+                    : `background-color:${item.cor||"navy"};`;
+                return `
+                <div class="item-card" id="item-${CSS.escape(item.titulo)}">
+                    <div class="item-capa" style="${capaStyle}">${item.imagem ? "" : item.titulo}</div>
+                    <div class="item-info">
+                        <p class="item-titulo">${item.titulo}</p>
+                        ${item.autor ? `<p class="item-autor">${item.autor}</p>` : ""}
+                        <p class="item-preco-unit">${Auth.formatarPreco(item.preco)} / un.</p>
+                    </div>
+                    <div class="item-controles">
+                        <button class="btn-qtd" onclick="mudarQtd('${item.titulo.replace(/'/g,"\\'")}', -1)">−</button>
+                        <span class="qtd-display">${item.qtd}</span>
+                        <button class="btn-qtd" onclick="mudarQtd('${item.titulo.replace(/'/g,"\\'")}', +1)">+</button>
+                    </div>
+                    <p class="item-subtotal">${Auth.formatarPreco(item.preco * item.qtd)}</p>
+                    <button class="btn-remover" onclick="remover('${item.titulo.replace(/'/g,"\\'")}')">🗑</button>
+                </div>`;
+            }).join("");
+
+            const total = Auth.totalCarrinho();
+            const frete = total >= 150 ? 0 : 14.90;
+            const totalFinal = total + frete;
+
+            container.innerHTML = `
+                <div class="carrinho-lista">
+                    <h2 class="carrinho-titulo">Meu carrinho</h2>
+                    ${itensHTML}
+                </div>
+                <div class="carrinho-resumo">
+                    <p class="resumo-titulo">Resumo do pedido</p>
+                    <div class="resumo-linha">
+                        <span class="resumo-label">Subtotal</span>
+                        <span class="resumo-valor">${Auth.formatarPreco(total)}</span>
+                    </div>
+                    <div class="resumo-linha">
+                        <span class="resumo-label">Frete</span>
+                        <span class="resumo-valor" style="${frete===0?'color:#1e8449;font-weight:700;':''}">${frete===0?"Grátis":Auth.formatarPreco(frete)}</span>
+                    </div>
+                    ${frete > 0 ? `<p style="font-size:11px;color:#aaa;margin:0;">Frete grátis em pedidos acima de R$&nbsp;150,00</p>` : ""}
+                    <hr class="divisor-resumo">
+                    <div class="resumo-linha">
+                        <span class="resumo-total-label">Total</span>
+                        <span class="resumo-total-valor">${Auth.formatarPreco(totalFinal)}</span>
+                    </div>
+                    <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar compra</button>
+                    <button class="btn-limpar" onclick="limpar()">Limpar carrinho</button>
+                </div>`;
+        }
+
+        function mudarQtd(titulo, delta) {
+            Auth.alterarQtdCarrinho(titulo, delta);
+            renderizarCarrinho();
+            Auth.atualizarHeader();
+        }
+
+        function remover(titulo) {
+            Auth.removerCarrinho(titulo);
+            renderizarCarrinho();
+            Auth.atualizarHeader();
+        }
+
+        function limpar() {
+            if (confirm("Deseja limpar o carrinho?")) {
+                Auth.limparCarrinho();
+                renderizarCarrinho();
+                Auth.atualizarHeader();
+            }
+        }
+
+        function finalizarCompra() {
+            const usuario = Auth.usuarioLogado();
+            const total = Auth.totalCarrinho();
+            const frete = total >= 150 ? 0 : 14.90;
+            const nome = usuario ? usuario.nome.split(" ")[0] : "visitante";
+            document.getElementById("modal-texto").textContent =
+                `Obrigado, ${nome}! Seu pedido de ${Auth.formatarPreco(total + frete)} foi confirmado. 📦`;
+            document.getElementById("modal-compra").classList.add("visivel");
+            Auth.limparCarrinho();
+            Auth.atualizarHeader();
+        }
+
+        function fecharModal() {
+            document.getElementById("modal-compra").classList.remove("visivel");
+            renderizarCarrinho();
+        }
+
+        renderizarCarrinho();
+    </script>
+</body>
+</html>

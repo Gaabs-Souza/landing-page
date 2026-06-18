@@ -325,13 +325,13 @@
 
         <!--Criação de conta e login-->
 
-        <a class="create-account" href="https://www.amazon.com.br/?ref_=icp_country_from_us" target="blank"> Crie sua conta </a>
-        <a class="login" href="https://www.amazon.com.br/?ref_=icp_country_from_us" target="blank">Faça login</a>
+        <a class="create-account" href="login.html?modo=cadastro">Crie sua conta</a>
+        <a class="login" href="login.html">Faça login</a>
 
         <!--Página do usuário e carrinho-->
 
         <button class="user"><img class="user-img" src="imgs/user.png"></button>
-        <button class="cart"><img class="cart-img" src="imgs/shopping-cart.png"></button>
+        
 
     </div>
 
@@ -359,6 +359,7 @@
 
     <!-- dados.js precisa vir antes de catalogo.js, pois catalogo.js usa o array "catalogo" -->
     <script src="dados.js"></script>
+    <script src="auth.js"></script>
     <script src="catalogo.js"></script>
 
 </body>

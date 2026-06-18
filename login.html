@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Livraria — Login</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 0; background-color: antiquewhite; font-family: Montserrat; min-height: 100vh; display: flex; flex-direction: column; }
+        a { font-family: Montserrat; color: white; }
+
+        .header { background-color: navy; display: flex; position: fixed; top: 0; left: 0; height: 110px; width: 100%; justify-content: left; z-index: 10; }
+        .title-text { display: block; position: fixed; font-family: Montserrat; color: white; }
+        h1.title { margin-top: 20px; margin-bottom: 0; margin-left: 30px; font-size: 40px; text-shadow: 1px 1px 5px black; }
+        h2.sub-title { font-size: 14px; margin-top: 0; margin-left: 70px; margin-bottom: 0; text-shadow: 1px 1px 2px black; }
+        .search_bar { margin-left: 565px; margin-top: 60px; margin-bottom: 50px; align-self: center; width: 700px; height: 30px; border-radius: 30px; border-style: none; font-size: 18px; text-align: center; box-shadow: 0 0 5px rgba(0,0,0,0.9); }
+        .sub-header { background-color: midnightblue; display: flex; position: fixed; top: 110px; align-items: center; height: 40px; width: 100%; box-shadow: 1px 1px 5px rgba(0,0,0,0.9); z-index: 10; }
+        .main_page_link, .catalogue_link, .form_link { color: white; text-decoration: none; font-size: 18px; margin-left: 20px; }
+        .create-account { margin-left: 160px; align-self: center; text-decoration: none; font-weight: bold; }
+        .login { margin-left: 15px; align-self: center; text-decoration: none; font-weight: bold; }
+        .cart, .user { background-color: navy; border-style: solid; height: 50px; width: 50px; border-radius: 30px; border-width: 0; align-self: center; cursor: pointer; transition: box-shadow 0.15s; position: relative; }
+        .cart { margin-left: 0; margin-right: 35px; }
+        .user { margin-left: 20px; margin-right: 35px; }
+        .cart:hover, .user:hover { box-shadow: 2px 2px 10px rgba(0,0,0,0.7); }
+        .cart-img, .user-img { height: 50px; width: 50px; }
+        .footer { display: flex; padding-top: 20px; width: 100%; background-color: navy; justify-content: center; box-shadow: 0 0 7px rgba(0,0,0,1); margin-top: auto; }
+        .info { font-size: 16px; color: white; margin-bottom: 20px; }
+
+        .pagina-login { padding-top: 175px; padding-bottom: 60px; display: flex; justify-content: center; align-items: flex-start; flex: 1; }
+
+        .login-card { background-color: white; border-radius: 16px; box-shadow: 2px 4px 20px rgba(0,0,0,0.18); padding: 40px 48px; width: 100%; max-width: 420px; }
+        .login-titulo { font-size: 26px; font-weight: 800; color: navy; margin: 0 0 6px 0; text-align: center; }
+        .login-subtitulo { font-size: 14px; color: #777; text-align: center; margin: 0 0 30px 0; }
+
+        .abas { display: flex; margin-bottom: 28px; border-bottom: 2px solid #e0e0e0; }
+        .aba-btn { flex: 1; background: none; border: none; font-family: Montserrat; font-size: 15px; font-weight: 600; color: #aaa; padding: 10px 0; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: color 0.2s, border-color 0.2s; }
+        .aba-btn.ativa { color: navy; border-bottom-color: navy; }
+
+        .campo-grupo { margin-bottom: 18px; display: flex; flex-direction: column; gap: 6px; }
+        .campo-label { font-size: 13px; font-weight: 600; color: #444; }
+        .campo-input { width: 100%; padding: 11px 16px; border: 2px solid #ddd; border-radius: 10px; font-family: Montserrat; font-size: 15px; outline: none; transition: border-color 0.2s; }
+        .campo-input:focus { border-color: navy; }
+
+        .btn-submit { width: 100%; background-color: navy; color: white; border: none; border-radius: 30px; padding: 14px; font-family: Montserrat; font-size: 16px; font-weight: bold; cursor: pointer; transition: background-color 0.15s, box-shadow 0.15s; box-shadow: 1px 2px 8px rgba(0,0,0,0.25); margin-top: 8px; }
+        .btn-submit:hover { background-color: midnightblue; }
+
+        .mensagem-erro { background-color: #fdecea; color: #c0392b; border-left: 4px solid #c0392b; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; display: none; }
+        .mensagem-erro.visivel { display: block; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title-text">
+            <h1 class="title">Lorem ipsum</h1>
+            <h2 class="sub-title">A melhor livraria do Brasil!</h2>
+        </div>
+        <input class="search_bar" type="text" placeholder="Busca">
+        <a class="create-account" href="login.html?modo=cadastro">Crie sua conta</a>
+        <a class="login" href="login.html">Faça login</a>
+        <button class="user"><img class="user-img" src="imgs/user.png"></button>
+        
+    </div>
+
+    <div class="sub-header">
+        <a class="main_page_link" href="index.html">Página inicial</a>
+        <a class="catalogue_link" href="catalogo.html">Catálogo</a>
+        <a class="form_link" target="blank" href="https://www.youtube.com/watch?v=TFdO7oqkMzI">Formulário</a>
+    </div>
+
+    <div class="pagina-login">
+        <div class="login-card">
+            <h2 class="login-titulo">Bem-vindo!</h2>
+            <p class="login-subtitulo">Acesse sua conta ou crie uma nova</p>
+
+            <div class="abas">
+                <button class="aba-btn ativa" id="aba-login" onclick="mostrarAba('login')">Entrar</button>
+                <button class="aba-btn" id="aba-cadastro" onclick="mostrarAba('cadastro')">Criar conta</button>
+            </div>
+
+            <!-- Formulário Login -->
+            <div id="form-login">
+                <div class="mensagem-erro" id="erro-login"></div>
+                <div class="campo-grupo">
+                    <label class="campo-label">Usuário</label>
+                    <input class="campo-input" type="text" id="login-usuario" placeholder="Seu nome de usuário">
+                </div>
+                <div class="campo-grupo">
+                    <label class="campo-label">Senha</label>
+                    <input class="campo-input" type="password" id="login-senha" placeholder="••••••••">
+                </div>
+                <button class="btn-submit" onclick="fazerLogin()">Entrar</button>
+            </div>
+
+            <!-- Formulário Cadastro -->
+            <div id="form-cadastro" style="display:none;">
+                <div class="mensagem-erro" id="erro-cadastro"></div>
+                <div class="campo-grupo">
+                    <label class="campo-label">Usuário</label>
+                    <input class="campo-input" type="text" id="cad-usuario" placeholder="Escolha um nome de usuário">
+                </div>
+                <div class="campo-grupo">
+                    <label class="campo-label">Senha</label>
+                    <input class="campo-input" type="password" id="cad-senha" placeholder="Escolha uma senha">
+                </div>
+                <button class="btn-submit" onclick="fazerCadastro()">Criar conta</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <footer class="info">2001-2026, &#169; Copyright 2026 &#124; Todos os direitos Reservados a Lorem ipsum.</footer>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        if (Auth.usuarioLogado()) window.location.href = "perfil.html";
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("modo") === "cadastro") mostrarAba("cadastro");
+
+        function mostrarAba(aba) {
+            document.getElementById("form-login").style.display = aba === "login" ? "block" : "none";
+            document.getElementById("form-cadastro").style.display = aba === "cadastro" ? "block" : "none";
+            document.getElementById("aba-login").classList.toggle("ativa", aba === "login");
+            document.getElementById("aba-cadastro").classList.toggle("ativa", aba === "cadastro");
+        }
+
+        function mostrarErro(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.classList.add("visivel");
+        }
+        function limparErro(id) { document.getElementById(id).classList.remove("visivel"); }
+
+        function fazerLogin() {
+            limparErro("erro-login");
+            const usuario = document.getElementById("login-usuario").value.trim();
+            const senha = document.getElementById("login-senha").value;
+            if (!usuario || !senha) { mostrarErro("erro-login", "Preencha todos os campos."); return; }
+            const res = Auth.login(usuario, senha);
+            if (res.ok) {
+                window.location.href = params.get("volta") || "index.html";
+            } else {
+                mostrarErro("erro-login", res.msg);
+            }
+        }
+
+        function fazerCadastro() {
+            limparErro("erro-cadastro");
+            const usuario = document.getElementById("cad-usuario").value.trim();
+            const senha = document.getElementById("cad-senha").value;
+            if (!usuario || !senha) { mostrarErro("erro-cadastro", "Preencha todos os campos."); return; }
+            const res = Auth.cadastrar(usuario, senha);
+            if (res.ok) {
+                window.location.href = "index.html";
+            } else {
+                mostrarErro("erro-cadastro", res.msg);
+            }
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== "Enter") return;
+            const loginVis = document.getElementById("form-login").style.display !== "none";
+            if (loginVis) fazerLogin(); else fazerCadastro();
+        });
+    </script>
+</body>
+</html>

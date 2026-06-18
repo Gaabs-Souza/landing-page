@@ -1,567 +1,273 @@
 <!DOCTYPE html>
 <html>
-
 <head>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
     <title>Livraria - Produto</title>
-
     <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: antiquewhite;
-            font-family: Montserrat;
-        }
-
-        a {
-            font-family: Montserrat;
-            color: white;
-        }
-
-        /* ===== Header / Sub-header / Footer (iguais ao catálogo) ===== */
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 0; background-color: antiquewhite; font-family: Montserrat; }
+        a { font-family: Montserrat; color: white; }
 
         .header {
-            background-color: navy;
-            display: flex;
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 110px;
-            width: 100%;
-            justify-content: left;
-            z-index: 10;
+            background-color: navy; display: flex; position: fixed; top: 0; left: 0;
+            height: 110px; width: 100%; justify-content: left; z-index: 10;
         }
-
-        h1.title {
-            margin-top: 20px;
-            margin-bottom: 0px;
-            margin-left: 30px;
-            font-size: 40px;
-            text-shadow: 1px 1px 5px black;
-        }
-
-        h2.sub-title {
-            font-size: 14px;
-            margin-top: 0;
-            margin-left: 70px;
-            margin-bottom: 0;
-            text-shadow: 1px 1px 2px black;
-        }
-
-        .title-text {
-            display: block;
-            position: fixed;
-            font-family: Montserrat;
-            color: white;
-        }
-
+        h1.title { margin-top: 20px; margin-bottom: 0; margin-left: 30px; font-size: 40px; text-shadow: 1px 1px 5px black; }
+        h2.sub-title { font-size: 14px; margin-top: 0; margin-left: 70px; margin-bottom: 0; text-shadow: 1px 1px 2px black; }
+        .title-text { display: block; position: fixed; font-family: Montserrat; color: white; }
         .search_bar {
-            margin-left: 565px;
-            margin-top: 60px;
-            margin-bottom: 50px;
-            align-self: center;
-            width: 700px;
-            height: 30px;
-            border-radius: 30px;
-            border-style: none;
-            font-size: 18px;
-            text-align: center;
-            box-shadow: 0px 0px 5px rgb(0, 0, 0, 0.9);
+            margin-left: 565px; margin-top: 60px; margin-bottom: 50px; align-self: center;
+            width: 700px; height: 30px; border-radius: 30px; border-style: none;
+            font-size: 18px; text-align: center; box-shadow: 0 0 5px rgba(0,0,0,0.9);
         }
-
         .sub-header {
-            background-color: midnightblue;
-            display: flex;
-            position: fixed;
-            top: 110px;
-            align-items: center;
-            margin-top: 0;
-            height: 40px;
-            width: 100%;
-            box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.9);
-            z-index: 10;
+            background-color: midnightblue; display: flex; position: fixed;
+            top: 110px; align-items: center; height: 40px; width: 100%;
+            box-shadow: 1px 1px 5px rgba(0,0,0,0.9); z-index: 10;
         }
-
         .main_page_link, .catalogue_link, .form_link {
-            color: white;
-            text-decoration: none;
-            font-size: 18px;
-            margin-left: 20px;
+            color: white; text-decoration: none; font-size: 18px; margin-left: 20px;
         }
-
         .footer {
-            display: flex;
-            padding-top: 20px;
-            width: 100%;
-            background-color: navy;
-            justify-content: center;
-            box-shadow: 0px 0px 7px rgba(0, 0, 0, 1);
-            margin-top: 60px;
+            display: flex; padding-top: 20px; width: 100%;
+            background-color: navy; justify-content: center;
+            box-shadow: 0 0 7px rgba(0,0,0,1); margin-top: 60px;
         }
-
-        .info {
-            font-size: 16px;
-            color: white;
-            margin-bottom: 20px;
-        }
-
+        .info { font-size: 16px; color: white; margin-bottom: 20px; }
+        .create-account { margin-left: 160px; align-self: center; text-decoration: none; font-weight: bold; }
+        .login { margin-left: 15px; align-self: center; text-decoration: none; font-weight: bold; }
         .cart, .user {
-            background-color: navy;
-            border-style: solid;
-            height: 50px;
-            width: 50px;
-            border-radius: 30px;
-            border-width: 0px;
-            align-self: center;
-            cursor: pointer;
-            transition: box-shadow 0.15s;
+            background-color: navy; border-style: solid; height: 50px; width: 50px;
+            border-radius: 30px; border-width: 0; align-self: center; cursor: pointer;
+            transition: box-shadow 0.15s; position: relative;
         }
-
-        .cart { margin-left: 0px; margin-right: 35px; }
+        .cart { margin-left: 0; margin-right: 35px; }
         .user { margin-left: 20px; margin-right: 35px; }
-
         .cart:hover, .user:hover { box-shadow: 2px 2px 10px rgba(0,0,0,0.7); }
-        .cart:active, .user:active { box-shadow: none; }
-
         .cart-img, .user-img { height: 50px; width: 50px; }
 
-        .create-account {
-            margin-left: 160px;
-            align-self: center;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .login {
-            margin-left: 15px;
-            align-self: center;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        /* ===== Conteúdo da página de produto ===== */
-
-        .produto-page {
-            padding-top: 175px;
-            padding-bottom: 0;
-            display: flex;
-            gap: 0;
-            min-height: calc(100vh - 175px);
-        }
-
-        .produto-conteudo {
-            flex: 1;
-            padding-bottom: 60px;
-            padding-left: 60px;
-            padding-right: 50px;
-            max-width: 900px;
-        }
-
-        /* ===== Sidebar — livros do mesmo gênero ===== */
+        /* ===== Layout produto ===== */
+        .produto-page { padding-top: 175px; padding-bottom: 0; display: flex; gap: 0; min-height: calc(100vh - 175px); }
+        .produto-conteudo { flex: 1; padding-bottom: 60px; padding-left: 60px; padding-right: 50px; max-width: 900px; }
 
         .produto-sidebar {
-            width: 270px;
-            flex: 0 0 270px;
-            background-color: white;
-            border-left: 1px solid rgba(0, 0, 0, 0.1);
-            padding: 0px 20px 60px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
+            width: 270px; flex: 0 0 270px; background-color: white;
+            border-left: 1px solid rgba(0,0,0,0.1); padding: 0 20px 60px 20px;
+            display: flex; flex-direction: column; gap: 14px;
         }
-
         .sidebar-titulo {
-            font-size: 15px;
-            font-weight: 700;
-            color: navy;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin: 0 0 6px 0;
-            padding-bottom: 10px;
+            font-size: 15px; font-weight: 700; color: navy; text-transform: uppercase;
+            letter-spacing: 0.8px; margin: 0 0 6px 0; padding-bottom: 10px;
             border-bottom: 2px solid navy;
         }
-
         .similar-card {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            text-decoration: none;
-            padding: 10px 8px;
-            border-radius: 10px;
-            transition: background-color 0.15s, transform 0.15s;
-            cursor: pointer;
+            display: flex; gap: 12px; align-items: center; text-decoration: none;
+            padding: 10px 8px; border-radius: 10px; transition: background-color 0.15s, transform 0.15s;
         }
-
-        .similar-card:hover {
-            background-color: #f0f0f8;
-            transform: translateX(4px);
-        }
-
+        .similar-card:hover { background-color: #f0f0f8; transform: translateX(4px); }
         .similar-capa {
-            flex: 0 0 auto;
-            width: 52px;
-            height: 72px;
-            border-radius: 6px;
-            background-size: cover;
-            background-position: center;
-            box-shadow: 1px 2px 6px rgba(0, 0, 0, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 9px;
-            font-weight: bold;
-            text-align: center;
-            padding: 4px;
-            box-sizing: border-box;
+            flex: 0 0 auto; width: 52px; height: 72px; border-radius: 6px;
+            background-size: cover; background-position: center; box-shadow: 1px 2px 6px rgba(0,0,0,0.3);
+            display: flex; align-items: center; justify-content: center; color: white;
+            font-size: 9px; font-weight: bold; text-align: center; padding: 4px; box-sizing: border-box;
         }
-
-        .similar-info {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-
-        .similar-nome {
-            font-size: 12px;
-            font-weight: 700;
-            color: #222;
-            line-height: 1.3;
-            margin: 0;
-        }
-
-        .similar-autor {
-            font-size: 11px;
-            font-style: italic;
-            color: #888;
-            margin: 0;
-        }
-
-        .similar-preco {
-            font-size: 13px;
-            font-weight: 700;
-            color: navy;
-            margin: 0;
-        }
+        .similar-info { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+        .similar-nome { font-size: 12px; font-weight: 700; color: #222; line-height: 1.3; margin: 0; }
+        .similar-autor { font-size: 11px; font-style: italic; color: #888; margin: 0; }
+        .similar-preco { font-size: 13px; font-weight: 700; color: navy; margin: 0; }
 
         .voltar-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: navy;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: bold;
-            margin-bottom: 30px;
+            display: inline-flex; align-items: center; gap: 6px; color: navy;
+            text-decoration: none; font-size: 15px; font-weight: bold; margin-bottom: 30px;
             transition: opacity 0.15s;
         }
-
         .voltar-link:hover { opacity: 0.7; }
 
-        .produto-grid {
-            display: flex;
-            gap: 60px;
-            align-items: flex-start;
-        }
-
-        /* Capa grande */
-        .produto-capa-wrap {
-            flex: 0 0 auto;
-        }
-
+        .produto-grid { display: flex; gap: 40px; align-items: flex-start; }
+        .produto-capa-wrap { flex: 0 0 auto; }
         .produto-capa {
-            width: 260px;
-            height: 370px;
-            border-radius: 10px;
-            background-size: cover;
-            background-position: center;
-            box-shadow: 4px 6px 20px rgba(0,0,0,0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 18px;
-            font-weight: bold;
-            text-align: center;
-            padding: 16px;
-            box-sizing: border-box;
+            width: 220px; height: 300px; border-radius: 12px; background-size: cover;
+            background-position: center; box-shadow: 3px 6px 20px rgba(0,0,0,0.35);
+            display: flex; align-items: center; justify-content: center; color: white;
+            font-size: 16px; font-weight: bold; text-align: center; padding: 14px;
         }
-
-        /* Informações */
-        .produto-info {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
+        .produto-info { flex: 1; display: flex; flex-direction: column; gap: 16px; }
         .produto-genero-badge {
-            display: inline-block;
-            color: white;
-            font-size: 13px;
-            font-weight: bold;
-            padding: 4px 16px;
-            border-radius: 20px;
-            width: fit-content;
+            display: inline-block; color: white; font-size: 13px; font-weight: bold;
+            padding: 4px 16px; border-radius: 20px; width: fit-content;
         }
-
-        .produto-titulo {
-            font-size: 32px;
-            font-weight: 800;
-            color: #1a1a2e;
-            margin: 0;
-            line-height: 1.2;
-        }
-
-        .produto-autor {
-            font-size: 18px;
-            font-style: italic;
-            color: #555;
-            margin: 0;
-        }
-
+        .produto-titulo { font-size: 32px; font-weight: 800; color: #1a1a2e; margin: 0; line-height: 1.2; }
+        .produto-autor { font-size: 18px; font-style: italic; color: #555; margin: 0; }
         .produto-descricao {
-            font-size: 16px;
-            color: #333;
-            line-height: 1.7;
-            margin: 0;
-            padding: 18px 20px;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 1px 1px 6px rgba(0,0,0,0.12);
-            border-left: 4px solid navy;
+            font-size: 16px; color: #333; line-height: 1.7; margin: 0;
+            padding: 18px 20px; background-color: white; border-radius: 10px;
+            box-shadow: 1px 1px 6px rgba(0,0,0,0.12); border-left: 4px solid navy;
         }
-
-        .produto-preco {
-            font-size: 34px;
-            font-weight: 800;
-            color: navy;
-            margin: 0;
-        }
-
-        .produto-acoes {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
+        .produto-preco { font-size: 34px; font-weight: 800; color: navy; margin: 0; }
+        .produto-acoes { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 
         .btn-comprar {
-            background-color: navy;
-            color: white;
-            border: none;
-            border-radius: 30px;
-            padding: 14px 36px;
-            font-family: Montserrat;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background-color 0.15s, box-shadow 0.15s;
-            box-shadow: 1px 2px 8px rgba(0,0,0,0.3);
+            background-color: navy; color: white; border: none; border-radius: 30px;
+            padding: 14px 36px; font-family: Montserrat; font-size: 16px; font-weight: bold;
+            cursor: pointer; transition: background-color 0.15s, box-shadow 0.15s;
+            box-shadow: 1px 2px 8px rgba(0,0,0,0.3); text-decoration: none;
+            display: inline-flex; align-items: center;
         }
+        .btn-comprar:hover { background-color: midnightblue; box-shadow: 2px 4px 14px rgba(0,0,0,0.4); }
 
-        .btn-comprar:hover {
-            background-color: midnightblue;
-            box-shadow: 2px 4px 14px rgba(0,0,0,0.4);
+        .btn-interesse {
+            background: none; border: 2px solid #8C3B4A; border-radius: 30px;
+            padding: 12px 20px; font-family: Montserrat; font-size: 15px; font-weight: bold;
+            cursor: pointer; transition: background-color 0.15s, color 0.15s; color: #8C3B4A;
+            line-height: 1;
         }
+        .btn-interesse.ativo { background-color: #8C3B4A; color: white; }
+        .btn-interesse:hover { background-color: #8C3B4A; color: white; }
 
-        .btn-carrinho {
-            background-color: white;
-            color: navy;
-            border: 2px solid navy;
-            border-radius: 30px;
-            padding: 12px 34px;
-            font-family: Montserrat;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background-color 0.15s, color 0.15s;
-        }
+        .nao-encontrado { text-align: center; padding-top: 80px; color: #444; flex: 1; }
+        .nao-encontrado h2 { font-size: 28px; color: navy; margin-bottom: 10px; }
 
-        .btn-carrinho:hover {
-            background-color: navy;
-            color: white;
-        }
-
-        /* Estado de "não encontrado" */
-        .nao-encontrado {
-            text-align: center;
-            padding-top: 80px;
-            color: #444;
-            flex: 1;
-        }
-
-        .nao-encontrado h2 {
-            font-size: 28px;
-            color: navy;
-            margin-bottom: 10px;
+        /* Sinopse */
+        .sinopse-secao { margin-top: 32px; }
+        .sinopse-titulo { font-size: 18px; font-weight: 700; color: navy; margin: 0 0 12px 0; }
+        .sinopse-texto {
+            font-size: 15px; color: #444; line-height: 1.8;
+            background-color: white; border-radius: 10px; padding: 20px 24px;
+            box-shadow: 1px 1px 6px rgba(0,0,0,0.1);
         }
     </style>
 </head>
-
 <body>
-
     <div class="header">
         <div class="title-text">
             <h1 class="title">Lorem ipsum</h1>
             <h2 class="sub-title">A melhor livraria do Brasil!</h2>
         </div>
         <input class="search_bar" type="text" placeholder="Busca">
-        <a class="create-account" href="https://www.amazon.com.br/" target="blank">Crie sua conta</a>
-        <a class="login" href="https://www.amazon.com.br/" target="blank">Faça login</a>
+        <a class="create-account" href="login.html?modo=cadastro">Crie sua conta</a>
+        <a class="login" href="login.html">Faça login</a>
         <button class="user"><img class="user-img" src="imgs/user.png"></button>
-        <button class="cart"><img class="cart-img" src="imgs/shopping-cart.png"></button>
+        
     </div>
 
     <div class="sub-header">
         <a class="main_page_link" href="index.html">Página inicial</a>
         <a class="catalogue_link" href="catalogo.html">Catálogo</a>
-        <a class="form_link" target="blank"
-            href="https://www.youtube.com/watch?v=TFdO7oqkMzI&list=RDTFdO7oqkMzI&start_radio=1&t=59s">Formulário</a>
+        <a class="form_link" target="blank" href="https://www.youtube.com/watch?v=TFdO7oqkMzI">Formulário</a>
     </div>
 
     <div class="produto-page">
-        <main class="produto-conteudo" id="produto-conteudo">
-            <!-- Preenchido pelo JavaScript abaixo -->
-        </main>
-
-        <aside class="produto-sidebar" id="produto-sidebar">
-            <!-- Preenchido pelo JavaScript abaixo -->
-        </aside>
+        <main class="produto-conteudo" id="produto-conteudo"></main>
+        <aside class="produto-sidebar" id="produto-sidebar"></aside>
     </div>
 
     <div class="footer">
         <footer class="info">2001-2026, &#169; Copyright 2026 &#124; Todos os direitos Reservados a Lorem ipsum.</footer>
     </div>
 
-    <!-- dados.js precisa vir antes para ter o array "catalogo" disponível -->
     <script src="dados.js"></script>
+    <script src="auth.js"></script>
     <script>
-        function formatarPreco(valor) {
-            return "R$ " + valor.toFixed(2).replace(".", ",");
-        }
+        function formatarPreco(valor) { return "R$ " + valor.toFixed(2).replace(".", ","); }
 
         function gerarSlug(titulo) {
-            return titulo
-                .toLowerCase()
-                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-                .replace(/[^a-z0-9\s-]/g, "")
-                .trim()
-                .replace(/\s+/g, "-");
+            return titulo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
         }
 
-        function buscarLivroPorTitulo(tituloSlug) {
+        function buscarLivroPorTitulo(slug) {
             for (const grupo of catalogo) {
                 for (const livro of grupo.livros) {
-                    if (gerarSlug(livro.titulo) === tituloSlug) {
-                        return { livro, grupo };
-                    }
+                    if (gerarSlug(livro.titulo) === slug) return { livro, grupo };
                 }
             }
             return null;
         }
 
+        let _livroAtual = null;
+        let _grupoAtual = null;
+
         function renderizarProduto() {
             const params = new URLSearchParams(window.location.search);
-            const tituloSlug = params.get("titulo");
+            const slug = params.get("titulo");
             const container = document.getElementById("produto-conteudo");
             const sidebar = document.getElementById("produto-sidebar");
 
-            if (!tituloSlug) {
-                container.innerHTML = `<div class="nao-encontrado"><h2>Livro não encontrado</h2><p><a href="catalogo.html" style="color:navy;">Voltar ao catálogo</a></p></div>`;
-                sidebar.innerHTML = "";
-                return;
-            }
+            if (!slug) { container.innerHTML = naoEncontrado(); sidebar.innerHTML = ""; return; }
 
-            const resultado = buscarLivroPorTitulo(tituloSlug);
-
-            if (!resultado) {
-                container.innerHTML = `<div class="nao-encontrado"><h2>Livro não encontrado</h2><p><a href="catalogo.html" style="color:navy;">Voltar ao catálogo</a></p></div>`;
-                sidebar.innerHTML = "";
-                return;
-            }
+            const resultado = buscarLivroPorTitulo(slug);
+            if (!resultado) { container.innerHTML = naoEncontrado(); sidebar.innerHTML = ""; return; }
 
             const { livro, grupo } = resultado;
+            _livroAtual = livro;
+            _grupoAtual = grupo;
 
-            // Atualiza o título da aba
             document.title = `${livro.titulo} — Livraria`;
 
             const capaEstilo = livro.imagem
                 ? `background-image: url('${livro.imagem}'); background-color: ${grupo.cor};`
                 : `background-color: ${grupo.cor};`;
 
+            const isInt = Auth.ehInteresse(livro.titulo);
+
             container.innerHTML = `
                 <a class="voltar-link" href="catalogo.html">&#8592; Voltar ao catálogo</a>
-
                 <div class="produto-grid">
                     <div class="produto-capa-wrap">
-                        <div class="produto-capa" style="${capaEstilo}">
-                            ${livro.imagem ? "" : livro.titulo}
-                        </div>
+                        <div class="produto-capa" style="${capaEstilo}">${livro.imagem ? "" : livro.titulo}</div>
                     </div>
-
                     <div class="produto-info">
-                        <span class="produto-genero-badge" style="background-color: ${grupo.cor};">
-                            ${grupo.genero}
-                        </span>
-
+                        <span class="produto-genero-badge" style="background-color:${grupo.cor};">${grupo.genero}</span>
                         <h1 class="produto-titulo">${livro.titulo}</h1>
-
                         ${livro.autor ? `<p class="produto-autor">${livro.autor}</p>` : ""}
-
                         ${livro.descricao ? `<p class="produto-descricao">${livro.descricao}</p>` : ""}
-
                         <p class="produto-preco">${formatarPreco(livro.preco)}</p>
-
                         <div class="produto-acoes">
-                            <button class="btn-comprar" onclick="alert('Funcionalidade de compra em breve!')">
-                                Comprar agora
-                            </button>
-                            <button class="btn-carrinho" onclick="alert('Adicionado ao carrinho!')">
-                                Adicionar ao carrinho
-                            </button>
+                            <a class="btn-comprar" href="${livro.linkCompra || '#'}" target="_blank" rel="noopener">Comprar agora</a>
+                            <button class="btn-interesse ${isInt ? 'ativo' : ''}" id="btn-int" onclick="toggleInt()" title="${isInt ? 'Remover dos interesses' : 'Tenho interesse'}">♥ ${isInt ? 'Tenho interesse' : 'Tenho interesse'}</button>
                         </div>
                     </div>
                 </div>
+                ${livro.sinopse ? `
+                <div class="sinopse-secao">
+                    <h3 class="sinopse-titulo">Sinopse</h3>
+                    <p class="sinopse-texto">${livro.sinopse}</p>
+                </div>` : ""}
             `;
 
-            // ===== Sidebar: livros do mesmo gênero =====
+            // Sidebar
             const similares = grupo.livros.filter(l => l.titulo !== livro.titulo);
-
-            if (similares.length === 0) {
-                sidebar.innerHTML = "";
-                return;
-            }
-
-            const cardsHTML = similares.map(s => {
-                const sCapaEstilo = s.imagem
-                    ? `background-image: url('${s.imagem}'); background-color: ${grupo.cor};`
-                    : `background-color: ${grupo.cor};`;
-                return `
-                    <a class="similar-card" href="produto.html?titulo=${gerarSlug(s.titulo)}">
-                        <div class="similar-capa" style="${sCapaEstilo}">
-                            ${s.imagem ? "" : s.titulo}
-                        </div>
+            if (similares.length === 0) { sidebar.innerHTML = ""; return; }
+            sidebar.innerHTML = `<p class="sidebar-titulo">Do mesmo gênero</p>` +
+                similares.map(s => {
+                    const st = s.imagem
+                        ? `background-image:url('${s.imagem}');background-color:${grupo.cor};`
+                        : `background-color:${grupo.cor};`;
+                    return `<a class="similar-card" href="produto.html?titulo=${gerarSlug(s.titulo)}">
+                        <div class="similar-capa" style="${st}">${s.imagem ? "" : s.titulo}</div>
                         <div class="similar-info">
                             <p class="similar-nome">${s.titulo}</p>
                             ${s.autor ? `<p class="similar-autor">${s.autor}</p>` : ""}
                             <p class="similar-preco">${formatarPreco(s.preco)}</p>
                         </div>
-                    </a>
-                `;
-            }).join("");
+                    </a>`;
+                }).join("");
+        }
 
-            sidebar.innerHTML = `
-                <p class="sidebar-titulo">Do mesmo gênero</p>
-                ${cardsHTML}
-            `;
+        function naoEncontrado() {
+            return `<div class="nao-encontrado"><h2>Livro não encontrado</h2><p><a href="catalogo.html" style="color:navy;">Voltar ao catálogo</a></p></div>`;
+        }
+
+        function toggleInt() {
+            if (!_livroAtual) return;
+            const foiAdicionado = Auth.toggleInteresse({ ..._livroAtual, cor: _grupoAtual.cor });
+            const btn = document.getElementById("btn-int");
+            btn.classList.toggle("ativo", foiAdicionado);
         }
 
         renderizarProduto();
     </script>
-
 </body>
 </html>
