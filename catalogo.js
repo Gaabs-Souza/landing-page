@@ -1,13 +1,14 @@
-// ===========================================================
-// LÓGICA DE RENDERIZAÇÃO DO CATÁLOGO
-//
-// Este arquivo lê o array "catalogo" (definido em dados.js) e monta
-// na tela uma seção por gênero, cada uma com uma linha de cards de livro.
-// Não precisa mexer aqui para adicionar livros — isso é feito em dados.js.
-// ===========================================================
-
 function formatarPreco(valor) {
     return "R$ " + valor.toFixed(2).replace(".", ",");
+}
+
+function gerarSlug(titulo) {
+    return titulo
+        .toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-");
 }
 
 function renderizarCatalogo(dados) {
@@ -28,8 +29,9 @@ function renderizarCatalogo(dados) {
         linha.className = "genero-linha";
 
         grupo.livros.forEach(livro => {
-            const card = document.createElement("div");
+            const card = document.createElement("a");
             card.className = "livro-card";
+            card.href = `produto.html?titulo=${gerarSlug(livro.titulo)}`;
 
             const capa = document.createElement("div");
             capa.className = "livro-capa";
@@ -39,6 +41,11 @@ function renderizarCatalogo(dados) {
             } else {
                 capa.textContent = livro.titulo;
             }
+
+            const overlay = document.createElement("div");
+            overlay.className = "livro-capa-overlay";
+            overlay.textContent = livro.descricao || "";
+            capa.appendChild(overlay);
 
             const nome = document.createElement("p");
             nome.className = "livro-titulo";
@@ -64,5 +71,4 @@ function renderizarCatalogo(dados) {
     });
 }
 
-// catalogo vem de dados.js, que precisa ser carregado ANTES deste arquivo
 renderizarCatalogo(catalogo);
