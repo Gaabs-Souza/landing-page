@@ -17,7 +17,6 @@
         body {
             margin: 0;
             padding: 0;
-            background-color: bisque;
             font-family: Montserrat;
             
         }
@@ -35,14 +34,16 @@
         }
 
         .header {
-            background-color: navy;
-            display: flex;
-            position: fixed;
-            height: 110px;
+            background-image: url(imgs/header.jpg);
+            background-position: center;
+            background-size: 1950px;
+            display:flex;
+            position:absolute;
+            flex-wrap: wrap;
+            height: 500px;
             width: 100%;
             margin-top: 0;
             margin-left: 0;
-            grid-row-start: 1;
             justify-content: left;
         }
 
@@ -64,32 +65,43 @@
 
         .title-text {
             display: block;
-            position: fixed;
+            position: absolute;
             font-family: Montserrat;
             color: white;
         }
 
         .search_bar {
             margin-left: 565px;
-            margin-top: 60px;
+            margin-top: 200px;
             margin-bottom: 50px;
             align-self: center;
             width: 700px;
-            height: 30px;
+            height: 50px;
             border-radius: 30px;
             border-style: none;
             font-size: 18px;
             text-align: center;
             box-shadow: 0px 0px 5px rgb(0, 0, 0, 0.9);
+        }
 
-
+        .slogan {
+            color: white;
+            font-size: 50px;
+            font-weight: bold;
+            width: 700px;         
+            margin-left: 20px;
+            margin-top: 0px;
+            margin-bottom: 20px;
+            text-align: left;
+            align-self: flex-end;
+            text-shadow: 1px 1px 10px rgb(0, 0, 0, 0.9);
         }
 
         .sub-header {
-            background-color: midnightblue;
+            background-color: rgb(27, 27, 27);
             display: flex;
-            position: fixed;
-            top: 110px;
+            position: absolute;
+            top: 500px;
             align-items: center;
             margin-top:0;
             height: 40px;
@@ -132,7 +144,7 @@
             bottom: 0;
             padding-top: 20px ;
             width: 100%;
-            background-color: navy;
+            background-color: rgb(27, 27, 27);
             justify-content: center;
             box-shadow: 0px 0px 7px rgba(0, 0, 0, 1);
         }
@@ -145,15 +157,16 @@
         }
 
         .cart {
-            background-color: navy;
-            border-style: solid;
+            background-color: none;
+            border-style: none;
             height: 50px;
             width: 50px;
             padding-left: 0px;
             padding-right: 0px;
             border-radius: 30px;
             border-width: 0px;
-            align-self: center;
+            align-self: top;
+            margin-top: 20px;
             margin-left: 0px;
             margin-right: 35px;
             cursor: pointer;
@@ -174,17 +187,18 @@
         }
 
         .user {
-            background-color: navy;
-            border-style: solid;
+            background-color: none;
+            border-style: none;
             height: 50px;
             width: 50px;
             padding-left: 0px;
             padding-right: 0px;
             border-radius: 30px;
             border-width: 0px;
-            align-self: center;
+            align-self: top;
+            margin-top:  20px;
             margin-left: 20px;
-            margin-right: 35px;
+            margin-right: 20px;
             cursor: pointer;
             transition: box-shadow 0.15s;
         }
@@ -205,51 +219,60 @@
         }
 
         .create-account {
+            margin-top: 30px;
             margin-left: 160px;
-            align-self: center;
+            align-self: top;
             text-decoration: none;
             font-weight: bold;
 
         }
 
         .login {
+            margin-top: 30px;
             margin-left: 15px;
-            align-self: center;
+            margin-right: 5px;
+            align-self: top;
             text-decoration: none;
             font-weight: bold;
 
         }
 
         .center {
-            display: block;
-            height: 3000px;
+            display: inline-block;
+            height: 1750px;
             width: 1500px;
-            margin-top: 2600px;
+            margin-top: 2200px;
             margin-left: 170px;
             margin-right: 150px;
             align-self: center;
             text-align: center;
-            background-image: url(imgs/book_background.png);
-            background-size: 1760px;
-            background-attachment: fixed;
-            background-position: center;   
+            box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
         }
 
         .division {
             display: flex;
-            background-color: red;
-            border-radius: 15px;
-            width: 500px;
-            height: 120px;
+            align-self: center;
+            width: 1500px;
+            height: 50px;
             margin-top: 50px;
-            box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.5);
             text-align: left;
         }
 
+         .book-icon {
+            width: 50px;
+            height: 50px;
+            margin-left: 180px;
+        }
+
         .highlights {
-            font-size: 40px;
-            margin-top: 10px;
-            color: white;
+            font-size: 30px;
+            font-family: Verdana;
+            text-shadow: none;
+            margin-top: 5px;
+            padding-left: 10px;
+            color: black;
+            
+            margin-left: 0px;
         }
 
         .product-box {
@@ -259,7 +282,7 @@
             align-content: center;
                 width: 350px;
                 height: 420px;
-                margin-top: 50px;
+                margin-top: 10px;
                 margin-right: 20px;
                 margin-left: 20px;
                 box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
@@ -278,11 +301,13 @@
         }
 
         .welcome {
-            font-size: 70px;
-            font-weight: bold;
-            color: white;
+            font-size: 50px;
+            font-family:Verdana;
+            color: black;
+            text-shadow: none;
             margin: 0;
             margin-top: 10px;
+
         }
 
         .category
@@ -353,6 +378,17 @@
         span {
             font-size: 13px;
         }
+
+        .about {
+            font-family: Verdana;
+            font-size: 50px;
+            text-shadow: none;
+            padding-top: 50px;
+        }
+
+        .about-text {
+            font-size: 30px;
+        }
     </style>
 
 </head>
@@ -377,9 +413,11 @@
 
             <!--Página do usuário e carrinho-->
 
-            <button class="user"><img  class="user-img" src="imgs/user.png"></button>
+            <a class="user"><img  class="user-img" src="imgs/user.png"></a>
 
-            <button class="cart"><img  class="cart-img" src="imgs/shopping-cart.png"></button>
+            <a class="cart"><img  class="cart-img" src="imgs/shopping-cart.png"></a>
+
+            <p class="slogan">Os melhores livros você encontra aqui!</p>
 
         </div>
 
@@ -414,6 +452,9 @@
             <h1 class="welcome">Bem vindo!</h1> 
 
             <div class="division">
+
+                <img class="book-icon" src="imgs/open-book.png">
+
                 <h2 class="highlights">
                     Destaques da semana:
                 </h2>
@@ -529,8 +570,30 @@
                     <div class="price-box">
                         <p class="price"> <span>R&#36;</span> 49,92</p>
                      </div>
+                </div>
             </div>
+            <h1 class="about">Sobre nós:</h1>
 
+            <p class="about-text">
+                Lorem ipsum é mais do que uma livraria — é um portal para novos mundos.</p>
+            <p class="about-text">
+                Fundada com a missão de aproximar leitores dos melhores livros do Brasil e do mundo, 
+                a Lorem ipsum oferece um catálogo cuidadosamente selecionado que abrange todos os 
+                gêneros: de clássicos da literatura universal a lançamentos imperdíveis, de romances 
+                emocionantes a obras de história, ciência e fantasia.
+            </p>
+            <p class="about-text">
+                Acreditamos que um bom livro tem o poder de transformar perspectivas, despertar 
+                emoções e abrir horizontes. Por isso, nos dedicamos a oferecer não apenas produtos 
+                de qualidade, mas uma experiência de compra agradável, com navegação intuitiva, 
+                preços acessíveis e entrega rápida para todo o Brasil.
+            </p>
+            <p class="about-text">
+                Seja você um leitor casual ou um apaixonado por literatura, aqui você encontra 
+                o livro certo para cada momento da sua vida.
+            </p>
+
+        </div>
     </div>
     
 
