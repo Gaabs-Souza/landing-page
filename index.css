@@ -2,7 +2,7 @@
             margin: 0;
             padding: 0;
             font-family: Montserrat;
-            
+
         }
 
         a {
@@ -17,11 +17,11 @@
         }
 
         .header {
-            background-image: url(imgs/background.jpg);
+            background-image: url(imgs/header.jpg);
             background-position: center;
             background-size: 1950px;
-            display:flex;
-            position:flex;
+            display: flex;
+            position: flex;
             flex-wrap: wrap;
             height: 500px;
             width: 100%;
@@ -60,7 +60,7 @@
             align-self: center;
             width: 700px;
             height: 50px;
-            border-radius: 30px;
+            border-radius: 20px;
             border-style: none;
             font-size: 18px;
             text-align: left;
@@ -72,7 +72,7 @@
             color: white;
             font-size: 50px;
             font-weight: bold;
-            width: 700px;         
+            width: 700px;
             margin-left: 20px;
             margin-top: 0px;
             margin-bottom: 20px;
@@ -97,7 +97,7 @@
             text-decoration: none;
             font-size: 18px;
             margin-left: 20px;
-            
+
         }
 
         .main_page_link.active-link {
@@ -110,7 +110,7 @@
             text-decoration: none;
             font-size: 18px;
             margin-left: 20px;
-            
+
         }
 
         .form_link {
@@ -118,14 +118,14 @@
             text-decoration: none;
             font-size: 18px;
             margin-left: 20px;
-            
+
         }
 
         .footer {
             display: flex;
             position: fixed;
             bottom: 0;
-            padding-top: 20px ;
+            padding-top: 20px;
             width: 100%;
             background-color: rgb(27, 27, 27);
             justify-content: center;
@@ -179,7 +179,7 @@
             border-radius: 30px;
             border-width: 0px;
             align-self: top;
-            margin-top:  20px;
+            margin-top: 20px;
             margin-left: 20px;
             margin-right: 20px;
             cursor: pointer;
@@ -198,10 +198,11 @@
             height: 50px;
             width: 50px;
 
-            
+
         }
 
         .create-account {
+            height: 15px;
             margin-top: 30px;
             margin-left: 160px;
             align-self: top;
@@ -216,6 +217,7 @@
         }
 
         .login {
+            height: 20px;
             margin-top: 30px;
             margin-left: 15px;
             margin-right: 5px;
@@ -252,11 +254,11 @@
             text-align: left;
         }
 
-         .book-icon {
+        .book-icon {
             width: 50px;
             height: 50px;
             margin-left: 35px;
-            
+
         }
 
         .highlights {
@@ -269,7 +271,7 @@
             color: black;
             margin-left: 0px;
             width: 80%;
-            
+
         }
 
         .product-box {
@@ -277,20 +279,20 @@
             background-color: white;
             display: inline-block;
             align-content: center;
-                width: 250px;
-                height: 320px;
-                margin-top: 0px;
-                margin-right: 20px;
-                margin-left: 20px;
-                box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
-                transition: box-shadow 0.15s,
+            width: 250px;
+            height: 320px;
+            margin-top: 0px;
+            margin-right: 20px;
+            margin-left: 20px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            transition: box-shadow 0.15s,
                 padding 0.15s;
         }
 
         .product-box:hover {
             box-shadow: 2px 2px 15px rgba(0, 0, 0, 1);
             padding: 10px;
-            
+
         }
 
         .product-box:active {
@@ -299,7 +301,7 @@
 
         .welcome {
             font-size: 50px;
-            font-family:Verdana;
+            font-family: Verdana;
             color: black;
             text-shadow: none;
             margin: 0;
@@ -307,8 +309,7 @@
 
         }
 
-        .category
-         {
+        .category {
             font-size: 22px;
             font-weight: none;
             text-align: center;
@@ -318,21 +319,21 @@
         }
 
         .products {
-            
+
             height: 200px;
             width: 250px;
 
         }
 
         .product-img {
-            object-fit:contain;
+            object-fit: contain;
             object-position: center;
             height: 200px;
             width: 250px;
         }
-        
+
         .description-box {
-            display:block;
+            display: block;
             margin-top: 5px;
             width: 250px;
             height: 75px;
@@ -345,7 +346,7 @@
             text-decoration: none;
             font-weight: bold;
             margin-bottom: 0px;
-            
+
         }
 
         .author-box {
@@ -367,6 +368,7 @@
             margin-bottom: 0px;
             text-align: center;
         }
+
         .price {
             margin-top: 3px;
             text-align: center;
