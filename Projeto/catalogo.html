@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <link rel="stylesheet" href="catalogo.css">
+
+    <!--Fonte obtida em https://fonts.google.com/ -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+
+    <title>Alexandria - Catálogo</title>
+
+</head>
+
+<body>
+    <div class="container">  <!-- Página -->
+
+        <div class="header"> <!--Topo da página-->
+
+            <div class="title-text"> <!--títulos-->
+
+                <h1 class="title">Alexandria</h1>
+                <h2 class="sub-title">A melhor livraria do Brasil!</h2>
+            </div>
+
+            <input class="search_bar" type="text" placeholder="Pesquisar na loja"> <!--Barra de pesquisa-->
+
+            <!--Criação de conta e login-->
+
+            <a class="create-account" href="login.html" target="blank"> Crie sua conta </a>
+            <a class="login" href="login.html" target="blank">Faça login</a>
+
+            <!--Página do usuário e carrinho-->
+
+            <a class="user"><img  class="user-img" src="imgs/user.png"></a>
+
+            <a class="cart"><img  class="cart-img" src="imgs/shopping-cart.png"></a>
+
+            <p class="slogan">Os melhores livros você encontra aqui!</p>
+
+            <!--Links-->
+
+            <div class="sub-header"> 
+                <a class="main_page_link"
+                href="index.html"> Página inicial
+                </a>
+
+                <a class="catalogue_link active-link"
+                href="catalogo.html"> Catálogo
+                </a>
+
+                <a class="form_link"
+                href="https://www.youtube.com/watch?v=TFdO7oqkMzI&list=RDTFdO7oqkMzI&start_radio=1&t=59s"> Formulário
+                </a>
+            </div>
+        </div>
+
+        <!--Rodapé-->
+
+        <div class="footer">
+            <footer class="info">2001-2026, &#169; Copyright 2026 &#124; Todos os direitos Reservados a Alexandria.</footer>
+        </div>
+
+    <main class="catalogo-conteudo">
+        <div class="center">
+            <div class="catalogo-div">
+                <h1 class="catalogo-titulo">Catálogo de Livros</h1>
+            </div>    
+
+            <!-- As linhas de gênero são geradas automaticamente pelo JavaScript abaixo,
+                a partir do array "catalogo". Para adicionar livros/gêneros novos,
+                basta editar esse array. -->
+            <div id="generos-container"></div>   
+        </div>
+        </div>
+    </main>
+
+    <div class="footer">
+        <footer class="info">2001-2026, &#169; Copyright 2026 &#124; Todos os direitos Reservados a Lorem ipsum.</footer>
+    </div>
+
+    <!-- dados.js precisa vir antes de catalogo.js, pois catalogo.js usa o array "catalogo" -->
+    <script src="dados.js"></script>
+    <script src="auth.js"></script>
+    <script src="catalogo.js"></script>
+
+</body>
+
+</html>

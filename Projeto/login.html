@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <title>Alexandria — Login</title>
+  
+</head>
+
+<body>
+    <div class="header"> <!--Topo da página-->
+
+            <div class="title-text"> <!--títulos-->
+
+                <h1 class="title">Alexandria</h1>
+                <h2 class="sub-title">A melhor livraria do Brasil!</h2>
+            </div>
+
+            <input class="search_bar" type="text" placeholder="Pesquisar na loja"> <!--Barra de pesquisa-->
+
+            <!--Criação de conta e login-->
+
+            <a class="create-account" href="login.html" target="blank"> Crie sua conta </a>
+            <a class="login" href="login.html" target="blank">Faça login</a>
+
+            <!--Página do usuário e carrinho-->
+
+            <a class="user"><img  class="user-img" src="imgs/user.png"></a>
+
+            <a class="cart"><img  class="cart-img" src="imgs/shopping-cart.png"></a>
+
+            <p class="slogan">Os melhores livros você encontra aqui!</p>
+
+            <!--Links-->
+
+            <div class="sub-header"> 
+                <a class="main_page_link"
+                href="index.html"> Página inicial
+                </a>
+
+                <a class="catalogue_link"
+                href="catalogo.html"> Catálogo
+                </a>
+
+                <a class="form_link"
+                href="https://www.youtube.com/watch?v=TFdO7oqkMzI&list=RDTFdO7oqkMzI&start_radio=1&t=59s"> Formulário
+                </a>
+            </div>
+        </div>
+
+        <!--Rodapé-->
+
+        <div class="footer">
+            <footer class="info">2001-2026, &#169; Copyright 2026 &#124; Todos os direitos Reservados a Alexandria.</footer>
+        </div>
+
+    <div class="pagina-login">
+        <div class="login-card">
+            <h2 class="login-titulo">Bem-vindo!</h2>
+            <p class="login-subtitulo">Acesse sua conta ou crie uma nova</p>
+
+            <div class="abas">
+                <button class="aba-btn ativa" id="aba-login" onclick="mostrarAba('login')">Entrar</button>
+                <button class="aba-btn" id="aba-cadastro" onclick="mostrarAba('cadastro')">Criar conta</button>
+            </div>
+
+            <!-- Formulário Login -->
+            <div id="form-login">
+                <div class="mensagem-erro" id="erro-login"></div>
+                <div class="campo-grupo">
+                    <label class="campo-label">Usuário</label>
+                    <input class="campo-input" type="text" id="login-usuario" placeholder="Seu nome de usuário">
+                </div>
+                <div class="campo-grupo">
+                    <label class="campo-label">Senha</label>
+                    <input class="campo-input" type="password" id="login-senha" placeholder="••••••••">
+                </div>
+                <button class="btn-submit" onclick="fazerLogin()">Entrar</button>
+            </div>
+
+            <!-- Formulário Cadastro -->
+            <div id="form-cadastro" style="display:none;">
+                <div class="mensagem-erro" id="erro-cadastro"></div>
+                <div class="campo-grupo">
+                    <label class="campo-label">Usuário</label>
+                    <input class="campo-input" type="text" id="cad-usuario" placeholder="Escolha um nome de usuário">
+                </div>
+                <div class="campo-grupo">
+                    <label class="campo-label">Senha</label>
+                    <input class="campo-input" type="password" id="cad-senha" placeholder="Escolha uma senha">
+                </div>
+                <button class="btn-submit" onclick="fazerCadastro()">Criar conta</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <footer class="info">2001-2026, &#169; Copyright 2026 &#124; Todos os direitos Reservados a Lorem ipsum.
+        </footer>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        if (Auth.usuarioLogado()) window.location.href = "perfil.html";
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("modo") === "cadastro") mostrarAba("cadastro");
+
+        function mostrarAba(aba) {
+            document.getElementById("form-login").style.display = aba === "login" ? "block" : "none";
+            document.getElementById("form-cadastro").style.display = aba === "cadastro" ? "block" : "none";
+            document.getElementById("aba-login").classList.toggle("ativa", aba === "login");
+            document.getElementById("aba-cadastro").classList.toggle("ativa", aba === "cadastro");
+        }
+
+        function mostrarErro(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.classList.add("visivel");
+        }
+        function limparErro(id) { document.getElementById(id).classList.remove("visivel"); }
+
+        function fazerLogin() {
+            limparErro("erro-login");
+            const usuario = document.getElementById("login-usuario").value.trim();
+            const senha = document.getElementById("login-senha").value;
+            if (!usuario || !senha) { mostrarErro("erro-login", "Preencha todos os campos."); return; }
+            const res = Auth.login(usuario, senha);
+            if (res.ok) {
+                window.location.href = params.get("volta") || "index.html";
+            } else {
+                mostrarErro("erro-login", res.msg);
+            }
+        }
+
+        function fazerCadastro() {
+            limparErro("erro-cadastro");
+            const usuario = document.getElementById("cad-usuario").value.trim();
+            const senha = document.getElementById("cad-senha").value;
+            if (!usuario || !senha) { mostrarErro("erro-cadastro", "Preencha todos os campos."); return; }
+            const res = Auth.cadastrar(usuario, senha);
+            if (res.ok) {
+                window.location.href = "index.html";
+            } else {
+                mostrarErro("erro-cadastro", res.msg);
+            }
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== "Enter") return;
+            const loginVis = document.getElementById("form-login").style.display !== "none";
+            if (loginVis) fazerLogin(); else fazerCadastro();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!--Fonte obtida em https://fonts.google.com/ -->
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+
+    <title>Livraria</title>
+
+    <style> 
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: bisque;
+            
+        }
+
+        a {
+            font-family: Montserrat;
+            color: white;
+        }
+
+        .container {
+            display: grid;
+            grid-template-rows: 700px;
+            height: 100%;
+            width: 100%;
+        }
+
+        .header {
+            background-color: navy;
+            display: flex;
+            position: fixed;
+            height: 110px;
+            width: 100%;
+            margin-top: 0;
+            margin-left: 0;
+            grid-row-start: 1;
+            justify-content: left;
+        }
+
+        h1 {
+            margin-top: 20px;
+            margin-bottom: 0px;
+            margin-left: 30px;
+            font-size: 40px;
+            text-shadow: 1px 1px 5px black;
+        }
+
+        h2 {
+            font-size: 14px;
+            margin-top: 0;
+            margin-left: 70px;
+            margin-bottom: 0;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        .title-text {
+            display: block;
+            position: fixed;
+            font-family: Montserrat;
+            color: white;
+        }
+
+        .search_bar {
+            margin-left: 565px;
+            margin-top: 60px;
+            margin-bottom: 50px;
+            align-self: center;
+            width: 700px;
+            height: 30px;
+            border-radius: 30px;
+            border-style: none;
+            font-size: 18px;
+            text-align: center;
+            box-shadow: 0px 0px 5px rgb(0, 0, 0, 0.9);
+
+
+        }
+
+        .sub-header {
+            background-color: midnightblue;
+            display: flex;
+            position: fixed;
+            top: 110px;
+            align-items: center;
+            margin-top:0;
+            height: 40px;
+            width: 100%;
+            box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.9);
+        }
+
+        .main_page_link {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            margin-left: 20px;
+            
+        }
+
+        .catalogue_link {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            margin-left: 20px;
+            
+        }
+
+        .form_link {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            margin-left: 20px;
+            
+        }
+
+        .footer {
+            display: flex;
+            position: fixed;
+            bottom: 0;
+            padding-top: 20px ;
+            width: 100%;
+            background-color: navy;
+            justify-content: center;
+            box-shadow: 0px 0px 7px rgba(0, 0, 0, 1);
+        }
+
+        .info {
+            font-family: Montserrat;
+            font-size: 16px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cart {
+            background-color: navy;
+            border-style: solid;
+            height: 50px;
+            width: 50px;
+            padding-left: 0px;
+            padding-right: 0px;
+            border-radius: 30px;
+            border-width: 0px;
+            align-self: center;
+            margin-left: 0px;
+            margin-right: 35px;
+            cursor: pointer;
+            transition: box-shadow 0.15s;
+        }
+
+        .cart:hover {
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .cart:active {
+            box-shadow: 0px 0px 0px rgba(0, 0, 0, 0);
+        }
+
+        .cart-img {
+            height: 50px;
+            width: 50px;
+        }
+
+        .user {
+            background-color: navy;
+            border-style: solid;
+            height: 50px;
+            width: 50px;
+            padding-left: 0px;
+            padding-right: 0px;
+            border-radius: 30px;
+            border-width: 0px;
+            align-self: center;
+            margin-left: 20px;
+            margin-right: 35px;
+            cursor: pointer;
+            transition: box-shadow 0.15s;
+        }
+
+        .user:hover {
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .user:active {
+            box-shadow: 0px 0px 0px rgba(0, 0, 0, 0);
+        }
+
+        .user-img {
+            height: 50px;
+            width: 50px;
+
+            
+        }
+
+        .create-account {
+            margin-left: 160px;
+            align-self: center;
+            text-decoration: none;
+            font-weight: bold;
+
+        }
+
+        .login {
+            margin-left: 15px;
+            align-self: center;
+            text-decoration: none;
+            font-weight: bold;
+
+        }
+
+        .center {
+            
+            display: inline-block;
+            border-style: solid;
+            height: 760px;
+            width: 1500px;
+            margin-top: 355px;
+            margin-left: 170px;
+            margin-right: 150px;
+            align-self: center;
+            background-image: url(imgs/background.jpg);
+            background-attachment: fixed;
+            background-position: center;   
+        }
+
+        .intro {
+            border-style: none;
+            border-radius: 25px;
+            display: flex;
+            width: 900px;
+            height: 800px;
+            margin-left: 290px;
+            margin-right: 400px;
+            align-self: center;
+            box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.5);
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <div class="container">  <!-- Página -->
+
+        <div class="header"> <!--Topo da página-->
+
+            <div class="title-text"> <!--títulos-->
+
+                <h1 class="title">Lorem ipsum</h1>
+                <h2 class="sub-title">A melhor livraria do Brasil!</h2>
+            </div>
+
+            <input class="search_bar" type="text" placeholder="Busca"> <!--Barra de pesquisa-->
+
+            <!--Criação de conta e login-->
+
+            <a class="create-account" href="https://www.amazon.com.br/?ref_=icp_country_from_us" target="blank"> Crie sua conta </a>
+            <a class="login" href="https://www.amazon.com.br/?ref_=icp_country_from_us" target="blank">Faça login</a>
+
+            <!--Página do usuário e carrinho-->
+
+            <button class="user"><img  class="user-img" src="imgs/user.png"></button>
+
+            <button class="cart"><img  class="cart-img" src="imgs/shopping-cart.png"></button>
+
+        </div>
+
+        <div class="sub-header"> 
+            <a class="main_page_link" target="blank"
+            href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1"> Página inicial
+            </a>
+
+            <a class="catalogue_link" target="blank"
+            href="https://www.youtube.com/watch?v=OA1IisgWusU"> Catálogo
+            </a>
+
+            <a class="form_link" target="blank"
+            href="https://www.youtube.com/watch?v=TFdO7oqkMzI&list=RDTFdO7oqkMzI&start_radio=1&t=59s"> Formulário
+            </a>
+        </div>
+        <div class="footer">
+            <footer class="info">2001-2026, &#169; Copyright 2026 &#124; Todos os direitos Reservados a Lorem ipsum.</footer>
+        </div>
+
+        <div class="center">
+            <div class="intro">
+
+            </div>
+        </div>    
+
+
+    </div>
+    
+
+</body>
+
+</html>
