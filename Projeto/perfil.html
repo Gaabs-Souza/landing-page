@@ -2,416 +2,58 @@
 <html>
 
 <head>
+
+    <link rel="stylesheet" href="perfil.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
+        
     <title>Alexandria — Meu Perfil</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: antiquewhite;
-            font-family: Montserrat;
-            min-height: 100vh;
-        }
-
-        a {
-            font-family: Montserrat;
-            color: white;
-        }
-
-        .header {
-            background-color: navy;
-            display: flex;
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 110px;
-            width: 100%;
-            justify-content: left;
-            z-index: 10;
-        }
-
-        .title-text {
-            display: block;
-            position: fixed;
-            font-family: Montserrat;
-            color: white;
-        }
-
-        h1.title {
-            margin-top: 20px;
-            margin-bottom: 0;
-            margin-left: 30px;
-            font-size: 40px;
-            text-shadow: 1px 1px 5px black;
-        }
-
-        h2.sub-title {
-            font-size: 14px;
-            margin-top: 0;
-            margin-left: 70px;
-            margin-bottom: 0;
-            text-shadow: 1px 1px 2px black;
-        }
-
-        .search_bar {
-            margin-left: 565px;
-            margin-top: 60px;
-            margin-bottom: 50px;
-            align-self: center;
-            width: 700px;
-            height: 30px;
-            border-radius: 30px;
-            border-style: none;
-            font-size: 18px;
-            text-align: center;
-            box-shadow: 0 0 5px rgba(0, 0, 0, 0.9);
-        }
-
-        .sub-header {
-            background-color: midnightblue;
-            display: flex;
-            position: fixed;
-            top: 110px;
-            align-items: center;
-            height: 40px;
-            width: 100%;
-            box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.9);
-            z-index: 10;
-        }
-
-        .main_page_link,
-        .catalogue_link,
-        .form_link {
-            color: white;
-            text-decoration: none;
-            font-size: 18px;
-            margin-left: 20px;
-        }
-
-        .create-account {
-            margin-left: 160px;
-            align-self: center;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .login {
-            margin-left: 15px;
-            align-self: center;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .cart,
-        .user {
-            background-color: navy;
-            border-style: solid;
-            height: 50px;
-            width: 50px;
-            border-radius: 30px;
-            border-width: 0;
-            align-self: center;
-            cursor: pointer;
-            transition: box-shadow 0.15s;
-            position: relative;
-        }
-
-        .cart {
-            margin-left: 0;
-            margin-right: 35px;
-        }
-
-        .user {
-            margin-left: 20px;
-            margin-right: 35px;
-        }
-
-        .cart:hover,
-        .user:hover {
-            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
-        }
-
-        .cart-img,
-        .user-img {
-            height: 50px;
-            width: 50px;
-        }
-
-        .footer {
-            display: flex;
-            padding-top: 20px;
-            width: 100%;
-            background-color: navy;
-            justify-content: center;
-            box-shadow: 0 0 7px rgba(0, 0, 0, 1);
-            margin-top: 60px;
-        }
-
-        .info {
-            font-size: 16px;
-            color: white;
-            margin-bottom: 20px;
-        }
-
-        /* ===== Conteúdo ===== */
-        .pagina-perfil {
-            padding-top: 175px;
-            padding-bottom: 60px;
-            padding-left: 60px;
-            padding-right: 60px;
-            display: flex;
-            gap: 40px;
-            flex-wrap: wrap;
-        }
-
-        /* --- Card de perfil --- */
-        .perfil-card {
-            background-color: white;
-            border-radius: 16px;
-            box-shadow: 2px 4px 16px rgba(0, 0, 0, 0.14);
-            padding: 36px 32px;
-            width: 360px;
-            flex: 0 0 360px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            align-self: flex-start;
-        }
-
-        .avatar {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            background-color: navy;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 36px;
-            color: white;
-            font-weight: 800;
-            margin: 0 auto;
-        }
-
-        .perfil-nome-exibido {
-            font-size: 22px;
-            font-weight: 800;
-            color: navy;
-            text-align: center;
-            margin: 0;
-        }
-
-        .perfil-email-exibido {
-            font-size: 13px;
-            color: #888;
-            text-align: center;
-            margin: 0;
-        }
-
-        .divisor-perfil {
-            border: none;
-            border-top: 1px solid #eee;
-            margin: 0;
-        }
-
-        .secao-titulo {
-            font-size: 13px;
-            font-weight: 700;
-            color: #555;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin: 0;
-        }
-
-        .btn-sair {
-            background-color: white;
-            color: #c0392b;
-            border: 2px solid #c0392b;
-            border-radius: 30px;
-            padding: 10px;
-            font-family: Montserrat;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background-color 0.15s, color 0.15s;
-            width: 100%;
-        }
-
-        .btn-sair:hover {
-            background-color: #c0392b;
-            color: white;
-        }
-
-        /* --- Favoritos --- */
-        .favoritos-secao {
-            flex: 1;
-            min-width: 300px;
-        }
-
-        .favoritos-titulo {
-            font-size: 28px;
-            font-weight: 800;
-            color: navy;
-            margin: 0 0 24px 0;
-        }
-
-        .favoritos-lista {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .fav-card {
-            background-color: white;
-            border-radius: 12px;
-            box-shadow: 1px 2px 8px rgba(0, 0, 0, 0.14);
-            padding: 14px;
-            width: 160px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            position: relative;
-        }
-
-        .fav-capa {
-            width: 100%;
-            height: 180px;
-            border-radius: 8px;
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 11px;
-            font-weight: bold;
-            text-align: center;
-            padding: 6px;
-            box-sizing: border-box;
-        }
-
-        .fav-titulo {
-            font-size: 13px;
-            font-weight: 700;
-            color: #222;
-            margin: 0;
-        }
-
-        .fav-autor {
-            font-size: 11px;
-            font-style: italic;
-            color: #888;
-            margin: 0;
-        }
-
-        .fav-preco {
-            font-size: 14px;
-            font-weight: 800;
-            color: navy;
-            margin: 0;
-        }
-
-        .fav-acoes {
-            display: flex;
-            gap: 6px;
-        }
-
-        .btn-fav-carrinho {
-            flex: 1;
-            background-color: navy;
-            color: white;
-            border: none;
-            border-radius: 20px;
-            padding: 7px 4px;
-            font-family: Montserrat;
-            font-size: 11px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background-color 0.15s;
-        }
-
-        .btn-fav-carrinho:hover {
-            background-color: midnightblue;
-        }
-
-        .btn-fav-remover {
-            background-color: white;
-            color: #c0392b;
-            border: 2px solid #c0392b;
-            border-radius: 20px;
-            padding: 6px 8px;
-            font-family: Montserrat;
-            font-size: 11px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background-color 0.15s, color 0.15s;
-        }
-
-        .btn-fav-remover:hover {
-            background-color: #c0392b;
-            color: white;
-        }
-
-        .fav-vazio {
-            color: #aaa;
-            font-size: 15px;
-            padding: 20px 0;
-        }
-
-        .stats-row {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .stat-item {
-            background-color: #f4f4f8;
-            border-radius: 10px;
-            padding: 12px 20px;
-            text-align: center;
-            min-width: 100px;
-        }
-
-        .stat-numero {
-            font-size: 24px;
-            font-weight: 800;
-            color: navy;
-            margin: 0;
-        }
-
-        .stat-label {
-            font-size: 11px;
-            color: #888;
-            margin: 2px 0 0 0;
-        }
-    </style>
 </head>
 
 <body>
-    <div class="header">
-        <div class="title-text">
-            <h1 class="title">Lorem ipsum</h1>
-            <h2 class="sub-title">A melhor livraria do Brasil!</h2>
+    <div class="header"> <!--Topo da página-->
+
+            <div class="title-text"> <!--títulos-->
+
+                <h1 class="title">Alexandria</h1>
+                <h2 class="sub-title">A melhor livraria do Brasil!</h2>
+            </div>
+
+            <input class="search_bar" type="text" placeholder="Pesquisar na loja"> <!--Barra de pesquisa-->
+
+            <!--Criação de conta e login-->
+
+            <a class="create-account" href="login.html" target="blank"> Crie sua conta </a>
+            <a class="login" href="login.html" target="blank">Faça login</a>
+
+            <!--Página do usuário e carrinho-->
+
+            <a class="user" href="perfil.html"><img  class="user-img" src="imgs/user.png"></a>
+
+            <a class="cart"><img  class="cart-img" src="imgs/shopping-cart.png"></a>
+
+            <p class="slogan">Os melhores livros você encontra aqui!</p>
+
+            <!--Links-->
+
+            <div class="sub-header"> 
+                <a class="main_page_link"
+                href="index.html"> Página inicial
+                </a>
+
+                <a class="catalogue_link"
+                href="catalogo.html"> Catálogo
+                </a>
+
+                <a class="form_link"
+                href="formulario.html"> Formulário
+                </a>
+            </div>
         </div>
-        <input class="search_bar" type="text" placeholder="Busca">
-        <a class="create-account" href="login.html?modo=cadastro">Crie sua conta</a>
-        <a class="login" href="login.html">Faça login</a>
-        <button class="user"><img class="user-img" src="imgs/user.png"></button>
 
-    </div>
-
-    <div class="sub-header">
-        <a class="main_page_link" href="index.html">Página inicial</a>
-        <a class="catalogue_link" href="catalogo.html">Catálogo</a>
-        <a class="form_link" target="blank" href="https://www.youtube.com/watch?v=TFdO7oqkMzI">Formulário</a>
-    </div>
 
     <div class="pagina-perfil">
 
@@ -442,7 +84,7 @@
     </div>
 
     <div class="footer">
-        <footer class="info">2001-2026, &#169; Copyright 2026 &#124; Todos os direitos Reservados a Lorem ipsum.
+        <footer class="info">2001-2026, &#169; Copyright 2026 &#124; Todos os direitos Reservados a Alexandria.
         </footer>
     </div>
 
