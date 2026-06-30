@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="produto.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Alexandria — Produto</title>
+</head>
+<body>
+
+    <!-- ── CABEÇALHO ── -->
+    <nav class="nav">
+        <a class="nav-brand" href="index.html">
+            <span class="brand-name">Alexandria</span>
+            <span class="brand-sub">A melhor livraria do Brasil</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Página inicial</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="formulario.html">Formulário</a>
+        </div>
+
+        <div class="nav-search">
+            <input type="text" placeholder="Pesquisar na loja…">
+        </div>
+
+        <div class="nav-actions">
+            <a class="btn-login" href="login.html">Entrar</a>
+            <a class="btn-create" href="login.html?modo=cadastro">Criar conta</a>
+            <a class="icon-btn" href="perfil.html" title="Meu perfil">👤</a>
+            <a class="icon-btn" href="#" title="Carrinho">🛒</a>
+        </div>
+    </nav>
+
+    <!-- ── CONTEÚDO ── -->
+    <div class="produto-page">
+        <main class="produto-conteudo" id="produto-conteudo"></main>
+        <aside class="produto-sidebar" id="produto-sidebar"></aside>
+    </div>
+
+    <!-- ── RODAPÉ ── -->
+    <footer class="site-footer">
+        2001-2026 &copy; Copyright 2026 | Todos os direitos Reservados a Alexandria.
+    </footer>
+
+    <script src="dados.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        function formatarPreco(valor) { return "R$ " + valor.toFixed(2).replace(".", ","); }
+
+        function gerarSlug(titulo) {
+            return titulo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
+        }
+
+        function buscarLivroPorTitulo(slug) {
+            for (const grupo of catalogo) {
+                for (const livro of grupo.livros) {
+                    if (gerarSlug(livro.titulo) === slug) return { livro, grupo };
+                }
+            }
+            return null;
+        }
+
+        let _livroAtual = null;
+        let _grupoAtual = null;
+
+        function renderizarProduto() {
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get("titulo");
+            const container = document.getElementById("produto-conteudo");
+            const sidebar   = document.getElementById("produto-sidebar");
+
+            if (!slug) { container.innerHTML = naoEncontrado(); sidebar.innerHTML = ""; return; }
+
+            const resultado = buscarLivroPorTitulo(slug);
+            if (!resultado) { container.innerHTML = naoEncontrado(); sidebar.innerHTML = ""; return; }
+
+            const { livro, grupo } = resultado;
+            _livroAtual = livro;
+            _grupoAtual = grupo;
+
+            document.title = `${livro.titulo} — Alexandria`;
+
+            const capaEstilo = livro.imagem
+                ? `background-image: url('${livro.imagem}'); background-color: ${grupo.cor};`
+                : `background-color: ${grupo.cor};`;
+
+            const isInt = Auth.ehInteresse(livro.titulo);
+
+            container.innerHTML = `
+                <a class="voltar-link" href="catalogo.html">&#8592; Voltar ao catálogo</a>
+                <div class="produto-grid">
+                    <div class="produto-capa-wrap">
+                        <div class="produto-capa" style="${capaEstilo}">${livro.imagem ? "" : livro.titulo}</div>
+                    </div>
+                    <div class="produto-info">
+                        <span class="produto-genero-badge" style="background-color:${grupo.cor};">${grupo.genero}</span>
+                        <h1 class="produto-titulo">${livro.titulo}</h1>
+                        ${livro.autor ? `<p class="produto-autor">${livro.autor}</p>` : ""}
+                        ${livro.descricao ? `<p class="produto-descricao">${livro.descricao}</p>` : ""}
+                        <p class="produto-preco">${formatarPreco(livro.preco)}</p>
+                        <div class="produto-acoes">
+                            <a class="btn-comprar" href="${livro.linkCompra || '#'}" target="_blank" rel="noopener">Comprar agora</a>
+                            <button class="btn-interesse ${isInt ? 'ativo' : ''}" id="btn-int" onclick="toggleInt()" title="${isInt ? 'Remover dos interesses' : 'Tenho interesse'}">♥ Tenho interesse</button>
+                        </div>
+                    </div>
+                </div>
+                ${livro.sinopse ? `
+                <div class="sinopse-secao">
+                    <h3 class="sinopse-titulo">Sinopse</h3>
+                    <p class="sinopse-texto">${livro.sinopse}</p>
+                </div>` : ""}
+            `;
+
+            const similares = grupo.livros.filter(l => l.titulo !== livro.titulo);
+            if (similares.length === 0) { sidebar.innerHTML = ""; return; }
+            sidebar.innerHTML = `<p class="sidebar-titulo">Do mesmo gênero</p>` +
+                similares.map(s => {
+                    const st = s.imagem
+                        ? `background-image:url('${s.imagem}');background-color:${grupo.cor};`
+                        : `background-color:${grupo.cor};`;
+                    return `<a class="similar-card" href="produto.html?titulo=${gerarSlug(s.titulo)}">
+                        <div class="similar-capa" style="${st}">${s.imagem ? "" : s.titulo}</div>
+                        <div class="similar-info">
+                            <p class="similar-nome">${s.titulo}</p>
+                            ${s.autor ? `<p class="similar-autor">${s.autor}</p>` : ""}
+                            <p class="similar-preco">${formatarPreco(s.preco)}</p>
+                        </div>
+                    </a>`;
+                }).join("");
+        }
+
+        function naoEncontrado() {
+            return `<div class="nao-encontrado"><h2>Livro não encontrado</h2><p><a href="catalogo.html" style="color:navy;">Voltar ao catálogo</a></p></div>`;
+        }
+
+        function toggleInt() {
+            if (!_livroAtual) return;
+            const foiAdicionado = Auth.toggleInteresse({ ..._livroAtual, cor: _grupoAtual.cor });
+            const btn = document.getElementById("btn-int");
+            btn.classList.toggle("ativo", foiAdicionado);
+        }
+
+        renderizarProduto();
+    </script>
+</body>
+</html>

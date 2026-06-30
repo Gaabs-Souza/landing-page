@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="catalogo.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Alexandria — Catálogo</title>
+</head>
+<body>
+
+    <!-- ── CABEÇALHO ── -->
+    <nav class="nav">
+        <a class="nav-brand" href="index.html">
+            <span class="brand-name">Alexandria</span>
+            <span class="brand-sub">A melhor livraria do Brasil</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Página inicial</a>
+            <a class="active-link" href="catalogo.html">Catálogo</a>
+            <a href="formulario.html">Formulário</a>
+        </div>
+
+        <div class="nav-actions">
+            <a class="btn-login" href="login.html">Entrar</a>
+            <a class="btn-create" href="login.html?modo=cadastro">Criar conta</a>
+            <a class="icon-btn" href="perfil.html" title="Meu perfil">👤</a>
+        </div>
+    </nav>
+
+    <!-- ── CONTEÚDO ── -->
+    <main class="catalogo-conteudo">
+        <div class="center">
+            <div class="catalogo-div">
+                <h1 class="catalogo-titulo">Catálogo de Livros</h1>
+            </div>
+            <div id="generos-container"></div>
+        </div>
+    </main>
+
+    <!-- ── RODAPÉ ── -->
+    <footer class="site-footer">
+        2001-2026 &copy; Copyright 2026 | Todos os direitos Reservados a Alexandria.
+    </footer>
+
+    <script src="dados.js"></script>
+    <script src="auth.js"></script>
+    <script src="catalogo.js"></script>
+</body>
+</html>
